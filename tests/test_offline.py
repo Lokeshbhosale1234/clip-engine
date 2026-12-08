@@ -1,0 +1,55 @@
+"""Offline tests: no network, no secrets. Run: python -m pytest -q tests"""
+import subprocess
+
+from ce import pick, render, source
+from ce.config import OUT
+
+VTT = """WEBVTT
+
+00:00:00.000 --> 00:00:02.000
+most traders lose money
+
+00:00:02.000 --> 00:00:04.000
+most traders lose money
+because they <c>never</c> wait
+
+00:00:04.000 --> 00:00:30.000
+patience is the whole edge in this market
+"""
+
+
+def test_parse_vtt_dedupes_rolling_lines():
+    cues = source.parse_vtt(VTT)
+    assert [c["text"] for c in cues] == ["most traders lose money", "because they never wait",
+                                         "patience is the whole edge in this market"]
+    assert cues[1]["start"] == 2.0
+
+
+def test_validate_moments():
+    ms = [{"start": 0, "end": 30, "hook": "h", "title": "t"},
+          {"start": 10, "end": 40},                       # overlaps first
+          {"start": 50, "end": 55},                       # too short
+          {"start": 100, "end": 200, "hook": "long"}]     # trimmed to max
+    good = pick.validate(ms, 300, 20, 58)
+    assert [(g["start"], g["end"]) for g in good] == [(0, 30), (100, 158)]
+
+
+def test_ass_highlights_current_word():
+    words = [{"start": 0.0, "end": 0.5, "word": "buy"}, {"start": 0.5, "end": 1.0, "word": "low"}]
+    ass = render.build_ass(words, "the edge", 2.0)
+    assert "THE EDGE" in ass and ass.count("Style: Cap") == 1
+    assert "{\\c&H0000E5FF&}BUY" in ass and "{\\c&H0000E5FF&}LOW" in ass
+
+
+def test_render_end_to_end():
+    src = OUT / "test_src.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=size=1280x720:rate=30",
+                    "-f", "lavfi", "-i", "sine=frequency=440", "-t", "4", "-shortest",
+                    "-c:v", "libx264", "-c:a", "aac", str(src)], check=True)
+    words = render.words_from_cues(source.parse_vtt(VTT), 0, 4)
+    out = render.render(src, words, "Patience wins", "test_clip")
+    assert out.exists() and out.stat().st_size < render.MAX_BYTES
+    dims = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                           "stream=width,height", "-of", "csv=p=0", str(out)], capture_output=True, text=True).stdout.strip()
+    assert dims == "1080,1920"
+    assert 3.5 < render.probe_duration(out) < 4.5

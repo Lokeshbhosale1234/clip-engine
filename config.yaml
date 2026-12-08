@@ -1,0 +1,59 @@
+# Clip Engine — campaign configuration
+# Each campaign: where its source videos come from, how clips are captioned, and its rules.
+# Hidden campaign rules only show after joining on Content Rewards: update `required_tags` then.
+
+campaigns:
+  tjr:
+    name: "TJR $100K (Reach)"
+    enabled: true
+    content_rewards_url: "https://contentrewards.com/c/campaigns/a2730f07-3202-4e24-8b92-9d7a34e29383"
+    rate_per_1k: 0.65
+    sources:                      # YouTube channels / playlists to watch for new videos
+      - "https://www.youtube.com/@TJRTrades/videos"
+      - "https://www.youtube.com/@TRichesTrades/videos"
+    max_source_age_days: 21       # ignore older uploads
+    required_tags: ["#TJR"]       # from an older TJR campaign; confirm after joining
+    credit: "@TJR"
+    niche: "day trading, trading psychology, market lessons"
+
+  boxabl:
+    name: "BOXABL (Clip Farm)"
+    enabled: true
+    content_rewards_url: "https://contentrewards.com/c/campaigns/188c3e39-7850-4896-94df-e7a5be0cfec3"
+    rate_per_1k: 1.0
+    # BOXABL says to clip from its list of pre-approved YouTube videos (unlocks after joining).
+    # Paste those video URLs here; the channel is a fallback.
+    sources:
+      - "https://www.youtube.com/@Boxabl/videos"
+    max_source_age_days: 3650     # pre-approved videos can be old
+    required_tags: ["#Boxabl"]    # confirm after joining
+    credit: "@boxabl"
+    niche: "Boxabl foldable homes, housing affordability, startup/business"
+
+finding:
+  videos_per_run: 2               # new source videos processed per campaign per run
+  moments_per_video: 4
+  min_clip_sec: 20
+  max_clip_sec: 58
+
+render:
+  width: 1080
+  height: 1920
+  fps: 30
+  whisper_model: "small"          # faster-whisper model for word timings
+  caption_words_per_line: 3
+
+publishing:
+  platforms: ["youtube", "instagram"]   # add "tiktok" once connected (TikTok usually allows drafts only)
+  max_posts_per_day: 3                   # per platform, across all campaigns
+  youtube_privacy: "public"
+  min_gap_minutes: 90                    # spacing between posts
+
+llm:
+  provider: "claude_code"         # "claude_code" (your Claude subscription) or "anthropic_api"
+  claude_code_model: "sonnet"
+  claude_code_max_turns: 6
+  claude_code_timeout: 600
+  model: "claude-sonnet-5-5"
+  max_tokens: 4000
+  use_web_search: false
