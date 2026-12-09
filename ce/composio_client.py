@@ -4,8 +4,8 @@ Secrets used:
   COMPOSIO_API_KEY      - from https://dashboard.composio.dev (Settings -> API keys)
   COMPOSIO_USER_ID      - the Composio user id that owns your YouTube/Instagram connections
                           (run `python -m jobs.check_setup` to list them)
-  COMPOSIO_YOUTUBE_ACCOUNT_ID / COMPOSIO_INSTAGRAM_ACCOUNT_ID / COMPOSIO_TIKTOK_ACCOUNT_ID -
-                          pin the NEW clip accounts (ca_...). Set these, or posts may go to Neural Pulse.
+  YouTube: found automatically by channel id (CLIP_CHANNEL_ID below).
+  COMPOSIO_INSTAGRAM_ACCOUNT_ID / COMPOSIO_TIKTOK_ACCOUNT_ID - pin the clip accounts (ca_...).
 """
 import time
 from functools import lru_cache
@@ -28,9 +28,36 @@ def client():
     )
 
 
+# The Wealth Bytes clip channel. The YouTube connection that owns it is looked up before each
+# run, so clips can never go to Neural Pulse even though both channels are connected.
+CLIP_CHANNEL_ID = "UCCnNQGWtVj7wpwcD1aySeOw"
+
+
+@lru_cache(maxsize=1)
+def youtube_account() -> str:
+    pinned = env("COMPOSIO_YOUTUBE_ACCOUNT_ID", required=False)
+    if pinned:
+        return pinned
+    uid = env("COMPOSIO_USER_ID", required=False) or "default"
+    res = client().connected_accounts.list(user_ids=[uid], toolkit_slugs=["youtube"], statuses=["ACTIVE"])
+    ids = [a.id for a in (getattr(res, "items", None) or [])]
+    for ca in ids:
+        try:
+            r = client().tools.execute("YOUTUBE_LIST_CHANNELS", {"part": "id", "mine": True}, user_id=uid,
+                                       connected_account_id=ca, dangerously_skip_version_check=True)
+        except Exception as e:
+            print(f"[composio] couldn't check YouTube account {ca}: {e}")
+            continue
+        if CLIP_CHANNEL_ID in str(r.get("data")):
+            print(f"[composio] using YouTube account {ca} for channel {CLIP_CHANNEL_ID}")
+            return ca
+    raise ComposioError(f"No connected YouTube account owns the Wealth Bytes channel {CLIP_CHANNEL_ID} "
+                        f"(checked {ids}). Run the 'Connect accounts' workflow. Refusing to upload.")
+
+
 def _account_for(slug: str) -> str | None:
     if slug.startswith("YOUTUBE_"):
-        return env("COMPOSIO_YOUTUBE_ACCOUNT_ID", required=False) or None
+        return youtube_account()
     if slug.startswith("INSTAGRAM_"):
         return env("COMPOSIO_INSTAGRAM_ACCOUNT_ID", required=False) or None
     if slug.startswith("TIKTOK_"):

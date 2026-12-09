@@ -14,6 +14,11 @@ def main() -> None:
     for a in items:
         tk = getattr(getattr(a, "toolkit", None), "slug", None) or getattr(a, "toolkit", "?")
         print(f"  {tk:12} {getattr(a, 'id', '?'):30} status={getattr(a, 'status', '?')}")
+    try:
+        from ce.composio_client import youtube_account
+        print("YouTube clip channel ->", youtube_account())
+    except Exception as e:
+        print("YouTube clip channel -> NOT FOUND:", e)
     for name in ("COMPOSIO_YOUTUBE_ACCOUNT_ID", "COMPOSIO_INSTAGRAM_ACCOUNT_ID", "COMPOSIO_TIKTOK_ACCOUNT_ID"):
         print(f"{name}: {'set' if env(name, required=False) else 'NOT SET'}")
 
