@@ -17,12 +17,12 @@ LABELS = {"youtube": "YouTube — pick the Wealth Bytes channel when Google asks
 def main(slug: str) -> None:
     user_id = os.environ.get("COMPOSIO_USER_ID") or "default"
     c = client()
-    try:
-        req = c.toolkits.authorize(user_id=user_id, toolkit=slug)  # public SDK call; finds or creates the auth config
-    except Exception as e:
-        print("toolkits.authorize failed, trying the older call:", e)
-        auth_config_id = c.toolkits._get_auth_config_id(toolkit=slug)
-        req = c.connected_accounts.link(user_id, auth_config_id)
+    # Neural Pulse already has a connection for this app, so a second one must be allowed explicitly.
+    configs = c.auth_configs.list(toolkit_slug=slug)
+    items = getattr(configs, "items", None) or []
+    if not items:
+        raise RuntimeError(f"No Composio auth config for {slug}. Connect it once from the Composio dashboard.")
+    req = c.connected_accounts.link(user_id, items[0].id, allow_multiple=True, alias=f"wealth-bytes-{slug}")
     msg = (f"🔗 <b>Connect {tg.esc(LABELS[slug])}</b>\n{tg.esc(req.redirect_url)}\n\n"
            "Link expires in about 10 minutes. Then run <b>Check setup</b>.")
     print(msg)
