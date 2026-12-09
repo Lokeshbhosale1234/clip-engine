@@ -92,11 +92,13 @@ def render(src: Path, words: list[dict], hook: str, name: str) -> Path:
     ass = OUT / f"{name}.ass"
     ass.write_text(build_ass(words, hook, dur), encoding="utf-8")
     out = OUT / f"{name}.mp4"
+    # bundled fonts if present, else the system DejaVu fonts (installed by the workflows)
+    fontsdir = f":fontsdir='{FONTS.as_posix()}'" if any(FONTS.glob("*.ttf")) else ""
     vf = (f"[0:v]split=2[a][b];"
           f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=28:2,eq=brightness=-0.12[bg];"
           f"[b]scale={W}:-2[fg];"
           f"[bg][fg]overlay=(W-w)/2:(H-h)/2,fps={fps},"
-          f"subtitles='{ass.as_posix()}':fontsdir='{FONTS.as_posix()}'[v]")
+          f"subtitles='{ass.as_posix()}'{fontsdir}[v]")
     for rate in ("2400k", "1600k"):
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-filter_complex", vf,
                "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
