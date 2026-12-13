@@ -18,6 +18,8 @@ def process_video(state: dict, key: str, camp: dict, info: dict, local=None, cue
         print(f"no transcript for {url}, skipping")
         return 0
     moments = pick.pick_moments(cues, camp, info.get("title", ""), info.get("duration"))
+    print(f"{info.get('title', '')}: {info.get('duration') or 0:.0f}s long, {len(cues)} transcript lines, "
+          f"{len(moments)} usable moment(s)")
     sent = 0
     for m in moments:
         clip = store.new_clip(key, {"id": info["id"], "url": url, "title": info.get("title", "")}, m)
