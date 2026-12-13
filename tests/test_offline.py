@@ -70,3 +70,16 @@ def test_banned_moments_dropped():
     assert pick.mentions_banned(cues, {"start": 25, "end": 50}, banned)
     assert pick.mentions_banned(cues, {"start": 55, "end": 80}, banned)
     assert not pick.mentions_banned([{"start": 0, "end": 5, "text": "say goodbye to rent"}], {"start": 0, "end": 5}, banned)
+
+
+def test_curiosity_beats_replace_each_other():
+    beats = [{"at": 0.0, "text": "Elon lives in this?"}, {"at": 3.0, "text": "It costs less than a truck"}]
+    ass = render.build_ass([], beats, 6.0)
+    assert "0:00:00.00,0:00:03.00,Hook,,0,0,0,,ELON LIVES IN THIS?" in ass
+    assert "0:00:03.00,0:00:06.00,Hook,,0,0,0,,IT COSTS LESS THAN A TRUCK" in ass
+
+
+def test_beats_kept_and_clamped():
+    good = pick.validate([{"start": 0, "end": 30, "beats": [{"at": 0, "text": "a"}, {"at": 40, "text": "late"},
+                                                             {"at": 12, "text": "b"}]}], 100, 20, 58)
+    assert [b["text"] for b in good[0]["beats"]] == ["a", "b"]

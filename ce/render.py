@@ -63,7 +63,8 @@ def _esc(s: str) -> str:
     return s.replace("\\", "").replace("{", "(").replace("}", ")").replace("\n", " ")
 
 
-def build_ass(words: list[dict], hook: str, duration: float) -> str:
+def build_ass(words: list[dict], hook, duration: float) -> str:
+    """hook: a single title shown the whole clip, or a list of {"at", "text"} beats shown one after another."""
     r = CFG["render"]
     W, H, per = r["width"], r["height"], r.get("caption_words_per_line", 3)
     head = f"""[Script Info]
@@ -81,7 +82,12 @@ Style: Cap,DejaVu Sans,92,&H00FFFFFF,&H0000E5FF,&H00000000,&H80000000,-1,0,0,0,1
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     ev = []
-    if hook:
+    if isinstance(hook, list):
+        for i, b in enumerate(hook):
+            end = hook[i + 1]["at"] if i + 1 < len(hook) else duration
+            if end > b["at"]:
+                ev.append(f"Dialogue: 1,{_ts(b['at'])},{_ts(min(end, duration))},Hook,,0,0,0,,{_esc(b['text'].upper())}")
+    elif hook:
         ev.append(f"Dialogue: 1,{_ts(0)},{_ts(duration)},Hook,,0,0,0,,{_esc(hook.upper())}")
     for i in range(0, len(words), per):
         group = words[i:i + per]
@@ -104,7 +110,7 @@ def probe_duration(path: Path) -> float:
     return float(out or 0)
 
 
-def render(src: Path, words: list[dict], hook: str, name: str) -> Path:
+def render(src: Path, words: list[dict], hook, name: str) -> Path:
     r = CFG["render"]
     W, H, fps = r["width"], r["height"], r["fps"]
     dur = probe_duration(src)

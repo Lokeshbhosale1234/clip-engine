@@ -33,16 +33,41 @@ def validate(moments: list, duration: float | None, lo: int, hi: int) -> list[di
             continue
         if any(not (e <= g["start"] or s >= g["end"]) for g in good):
             continue  # overlaps an earlier pick
+        beats = []
+        for b in m.get("beats") or []:
+            try:
+                at = float(b["at"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            text = str(b.get("text", "")).strip()[:70]
+            if text and 0 <= at < e - s:
+                beats.append({"at": round(at, 2), "text": text})
         good.append({"start": round(s, 2), "end": round(e, 2),
                      "hook": str(m.get("hook", "")).strip()[:60],
+                     "beats": sorted(beats, key=lambda b: b["at"]),
                      "title": str(m.get("title", "")).strip()[:90],
                      "why": str(m.get("why", ""))[:200]})
     return good
 
 
-def pick_moments(cues: list[dict], camp: dict, video_title: str, duration: float | None) -> list[dict]:
+LOOP_RULES = """
+Curiosity loop (required): the clip must feel like a chain of questions and answers so the viewer
+can't stop watching. Choose a moment where the footage itself keeps paying off and opening the next question.
+Write 3-5 "beats": short on-screen lines (max 9 words) timed in seconds FROM THE CLIP START.
+- Beat at 0.0: an open question or bold tease the clip answers (e.g. "Elon Musk lives in THIS?").
+- Middle beats: each lands right as the footage answers the last one, and opens the next question
+  (e.g. "It's only 361 sq ft..." -> "...so what does it cost?" -> "Less than a new truck.").
+- Last beat: a question to the viewer that invites a comment (e.g. "Would you live in it?").
+Each beat replaces the previous one on screen. Keep them factual: only claim what the footage shows or says.
+"""
+
+
+def pick_moments(cues: list[dict], camp: dict, video_title: str, duration: float | None,
+                 n: int | None = None, loop: bool | None = None) -> list[dict]:
     f = CFG["finding"]
-    lo, hi, n = f["min_clip_sec"], f["max_clip_sec"], f["moments_per_video"]
+    lo, hi = f["min_clip_sec"], f["max_clip_sec"]
+    n = n or f["moments_per_video"]
+    loop = f.get("curiosity_loop", False) if loop is None else loop
     prompt = f"""Video: "{video_title}"
 Niche: {camp.get('niche', '')}
 
@@ -58,9 +83,9 @@ Rules:
 - No overlapping clips.
 - hook: 2-6 word on-screen title in CAPS-friendly words, no emojis, no hashtags.
 - title: a curiosity-driving post title under 80 characters.
-
+{LOOP_RULES if loop else ''}
 Return JSON only:
-{{"moments": [{{"start": 123.4, "end": 170.2, "hook": "...", "title": "...", "why": "..."}}]}}"""
+{{"moments": [{{"start": 123.4, "end": 170.2, "hook": "...", "title": "...", "why": "..."{', "beats": [{"at": 0.0, "text": "..."}, {"at": 7.5, "text": "..."}]' if loop else ''}}}]}}"""
     data = llm.ask_json(SYSTEM, prompt)
     moments = data.get("moments", data) if isinstance(data, dict) else data
     good = validate(moments, duration, lo, hi)
