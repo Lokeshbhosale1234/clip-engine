@@ -5,7 +5,7 @@ Run: python -m jobs.find
 import traceback
 
 from ce import pick, render, source, store, telegram as tg
-from ce.config import CFG, campaigns
+from ce.config import CFG, campaigns, now_iso
 
 
 def process_video(state: dict, key: str, camp: dict, info: dict, local=None, cues=None) -> int:
@@ -38,7 +38,13 @@ def process_video(state: dict, key: str, camp: dict, info: dict, local=None, cue
             cap = (f"🎬 <b>{tg.esc(camp['name'])}</b> · {m['end'] - m['start']:.0f}s\n"
                    f"<b>{tg.esc(m['title'])}</b>\n<i>{tg.esc(m.get('why', ''))}</i>\n"
                    f"Source: {tg.esc(info.get('title', ''))[:80]}")
-            mid, fid = tg.send_clip(out, cap, [[("✅ Post", f"approve:{clip['id']}"), ("❌ Skip", f"reject:{clip['id']}")]])
+            if CFG["finding"].get("auto_approve"):
+                clip["status"], clip["approved_at"] = "approved", now_iso()
+                cap += "\n\n✅ <b>Auto-approved</b>: posts at the next 6:30–10:30 PM slot. Tap below to cancel."
+                buttons = [[("❌ Don't post", f"reject:{clip['id']}")]]
+            else:
+                buttons = [[("✅ Post", f"approve:{clip['id']}"), ("❌ Skip", f"reject:{clip['id']}")]]
+            mid, fid = tg.send_clip(out, cap, buttons)
             clip["telegram_message_id"], clip["file_id"] = mid, fid
             state["clips"].append(clip)
             store.save(state)

@@ -68,7 +68,7 @@ def handle_callback(state: dict, cb: dict) -> None:
         clip["status"], clip["approved_at"] = "approved", now_iso()
         tg.answer_callback(cb["id"], "Queued")
         tg.edit_buttons(msg_id, "✅ Queued. I'll post it at the next free slot and send you the links.")
-    elif action == "reject" and clip["status"] == "pending":
+    elif action == "reject" and clip["status"] in ("pending", "approved"):
         clip["status"] = "rejected"
         tg.answer_callback(cb["id"], "Skipped")
         tg.edit_buttons(msg_id)

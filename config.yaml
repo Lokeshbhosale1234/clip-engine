@@ -50,6 +50,8 @@ campaigns:
     banned_words: ["kanye", " ye ", "stock", "ticker", "shares", " ipo"]
 
 finding:
+  auto_approve: true              # clips are queued for posting straight away; Telegram still shows each one
+                                  # with a "Don't post" button to cancel it before it goes out
   videos_per_run: 2               # new source videos processed per campaign per run
   moments_per_video: 4
   min_clip_sec: 20
