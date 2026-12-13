@@ -92,11 +92,10 @@ publishing:
   platforms: ["youtube", "instagram"]     # Wealth Bytes YouTube + @wealthbytes.clips (both found automatically)
   max_posts_per_day: 3                   # per platform, across all campaigns
   youtube_privacy: "public"
-  min_gap_minutes: 90                    # spacing between posts
-  # Post only when the US is awake AND you're awake to submit the link within 30 minutes.
-  # 13-16 UTC = 6:30-10:30 PM India = 8 AM-noon US Eastern. (Night slots removed: the 30-minute
-  # Content Rewards deadline would be missed while asleep.)
-  post_hours_utc: [13, 14, 15, 16]
+  min_gap_minutes: 55                    # spacing between posts (3 posts: ~6:30, 7:30, 8:30 AM India)
+  # Post in the US evening (their prime time) = early morning in India. Lokesh submits links from his phone.
+  # 01-03 UTC = 6:30-9:30 AM India = 8:30-11:30 PM US Eastern / 5:30-8:30 PM US Pacific.
+  post_hours_utc: [1, 2, 3]
 
 llm:
   provider: "claude_code"         # "claude_code" (your Claude subscription) or "anthropic_api"
