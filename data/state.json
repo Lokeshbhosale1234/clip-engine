@@ -1,15 +1,12 @@
 {
   "telegram_offset": 0,
   "paused": false,
-  "seen_sources": [
-    "boxabl:drive:1jVAUxzeUHfwUzebLyohWr5dRvILvTWBB",
-    "boxabl:drive:1-VsFMbNhQcJq1PP21i4Yfq5S55zBvy6f"
-  ],
+  "seen_sources": [],
   "clips": [
     {
       "id": "c19b98ae",
       "created_at": "2026-12-13T08:35:07+00:00",
-      "status": "approved",
+      "status": "rejected",
       "campaign": "boxabl",
       "source": {
         "id": "1jVAUxzeUHfwUzebLyohWr5dRvILvTWBB",
@@ -27,7 +24,9 @@
       "file_message_id": null,
       "links": {},
       "posted_at": null,
-      "errors": [],
+      "errors": [
+        "replaced: made before the subtitles-only + tightened style"
+      ],
       "file_id": "BAACAgUAAxkDAAMFax5Y7GEerW07oSfFOFZITIJN_fIAAl0lAALdmvFUV4z8TehLvYM9BA",
       "approved_at": "2026-12-13T09:34:38+00:00"
     }

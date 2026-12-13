@@ -63,7 +63,7 @@ render:
   fps: 30
   whisper_model: "small"          # faster-whisper model for word timings
   caption_words_per_line: 3
-  tighten: false                  # cut dead air / um-uh with soft fades (on after test clip approval)
+  tighten: true                   # cut dead air / um-uh with soft audio fades at cuts
   top_text: false                 # subtitles only; no title text at the top of the video
 
 publishing:
