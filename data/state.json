@@ -1,7 +1,10 @@
 {
   "telegram_offset": 0,
   "paused": false,
-  "seen_sources": [],
+  "seen_sources": [
+    "boxabl:drive:1jVAUxzeUHfwUzebLyohWr5dRvILvTWBB",
+    "boxabl:drive:1-VsFMbNhQcJq1PP21i4Yfq5S55zBvy6f"
+  ],
   "clips": [
     {
       "id": "c19b98ae",
@@ -29,6 +32,32 @@
       ],
       "file_id": "BAACAgUAAxkDAAMFax5Y7GEerW07oSfFOFZITIJN_fIAAl0lAALdmvFUV4z8TehLvYM9BA",
       "approved_at": "2026-12-13T09:34:38+00:00"
+    },
+    {
+      "id": "f9afb005",
+      "created_at": "2026-12-13T17:29:38+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "1jVAUxzeUHfwUzebLyohWr5dRvILvTWBB",
+        "url": "https://drive.google.com/file/d/1jVAUxzeUHfwUzebLyohWr5dRvILvTWBB/view",
+        "title": "Joe Rogan and Rick Caruso"
+      },
+      "moment": {
+        "start": 0.0,
+        "end": 35.6,
+        "hook": "HOMES FOR $60K",
+        "beats": [],
+        "title": "The factory-built home Rick Caruso wanted 30,000 of",
+        "why": "This is the only usable window in the 55-second transcript. It opens with Boxabl by name, a price reveal ($60-70K a unit) and the production-line story, and it ends on a finished thought. Only 1 of th"
+      },
+      "telegram_message_id": 12,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-13T17:30:41+00:00",
+      "file_id": "BAACAgUAAxkDAAMMax7WROSAMR13gPF1GN6jp-h_a14AAoAmAALdmvFUqTQk76lY9-49BA"
     }
   ],
   "posts": []
