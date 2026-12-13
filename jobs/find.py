@@ -34,7 +34,7 @@ def process_video(state: dict, key: str, camp: dict, info: dict, local=None, cue
             except Exception as e:
                 print("whisper failed, using subtitle timings:", e)
                 words = render.words_from_cues(cues, m["start"], m["end"])
-            out = render.render(src, words, m["hook"], name)
+            out = render.render(src, words, m["hook"] if CFG["render"].get("top_text", True) else "", name)
             cap = (f"🎬 <b>{tg.esc(camp['name'])}</b> · {m['end'] - m['start']:.0f}s\n"
                    f"<b>{tg.esc(m['title'])}</b>\n<i>{tg.esc(m.get('why', ''))}</i>\n"
                    f"Source: {tg.esc(info.get('title', ''))[:80]}")

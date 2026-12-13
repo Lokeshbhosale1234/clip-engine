@@ -63,6 +63,7 @@ render:
   fps: 30
   whisper_model: "small"          # faster-whisper model for word timings
   caption_words_per_line: 3
+  top_text: false                 # subtitles only; no title text at the top of the video
 
 publishing:
   platforms: ["youtube", "instagram"]     # Wealth Bytes YouTube + @wealthbytes.clips (both found automatically)
