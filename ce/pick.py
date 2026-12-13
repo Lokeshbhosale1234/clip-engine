@@ -50,6 +50,7 @@ Timed transcript (seconds in brackets):
 {chunk_text(cues)}
 
 Pick the {n} best moments to post as separate vertical clips.
+{('Campaign rules (a clip that breaks these is not paid):' + chr(10) + camp['rules']) if camp.get('rules') else ''}
 Rules:
 - Each clip {lo}-{hi} seconds long. Start on the first word of a sentence, end after a finished thought.
 - The first 2 seconds must hook a scroller (bold claim, question, number, conflict).
@@ -62,4 +63,15 @@ Return JSON only:
 {{"moments": [{{"start": 123.4, "end": 170.2, "hook": "...", "title": "...", "why": "..."}}]}}"""
     data = llm.ask_json(SYSTEM, prompt)
     moments = data.get("moments", data) if isinstance(data, dict) else data
-    return validate(moments, duration, lo, hi)[:n]
+    good = validate(moments, duration, lo, hi)
+    banned = [w.lower() for w in camp.get("banned_words", [])]
+    if banned:
+        good = [m for m in good if not mentions_banned(cues, m, banned)]
+    return good[:n]
+
+
+def mentions_banned(cues: list[dict], m: dict, banned: list[str]) -> bool:
+    """True if the moment's speech, hook or title contains a banned word (e.g. Kanye, stock)."""
+    spoken = " ".join(c["text"] for c in cues if c["end"] > m["start"] and c["start"] < m["end"])
+    text = f" {spoken} {m.get('hook', '')} {m.get('title', '')} ".lower()
+    return any(w in text for w in banned)

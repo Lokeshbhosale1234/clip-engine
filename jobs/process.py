@@ -23,9 +23,15 @@ def last_post_age_min(state: dict) -> float:
     return (now_utc() - datetime.fromisoformat(max(times))).total_seconds() / 60
 
 
+def in_post_hours() -> bool:
+    hours = CFG["publishing"].get("post_hours_utc")
+    return not hours or now_utc().hour in hours
+
+
 def can_post(state: dict) -> bool:
     p = CFG["publishing"]
-    return posts_today(state) < p["max_posts_per_day"] and last_post_age_min(state) >= p["min_gap_minutes"]
+    return (in_post_hours() and posts_today(state) < p["max_posts_per_day"]
+            and last_post_age_min(state) >= p["min_gap_minutes"])
 
 
 def post_one(state: dict, clip: dict) -> None:

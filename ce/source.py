@@ -118,3 +118,44 @@ def download_section(url: str, start: float, end: float, name: str) -> Path:
             raise RuntimeError("download produced no file")
         cands[0].rename(out)
     return out
+
+
+# ---------- Google Drive sources (e.g. BOXABL's approved footage) ----------
+
+def drive_download(file_id: str, name: str) -> Path:
+    """Download a public Google Drive video file (handles the large-file confirmation page)."""
+    import gdown
+
+    out = OUT / f"{name}_full.mp4"
+    if out.exists() and out.stat().st_size > 0:
+        return out
+    got = gdown.download(id=file_id, output=str(out), quiet=True)
+    if not got or not out.exists() or out.stat().st_size == 0:
+        raise RuntimeError(f"Google Drive download failed for {file_id} (file may be private or over quota)")
+    return out
+
+
+def probe_duration(path: Path) -> float:
+    proc = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                          capture_output=True, text=True)
+    return float(proc.stdout.strip() or 0)
+
+
+def transcribe_file(path: Path) -> list[dict]:
+    """Whole-video transcript as timed cues, for videos that have no YouTube subtitles."""
+    from faster_whisper import WhisperModel
+
+    model = WhisperModel("base", device="cpu", compute_type="int8")
+    segs, _ = model.transcribe(str(path), language="en", vad_filter=True)
+    return [{"start": s.start, "end": s.end, "text": s.text.strip()} for s in segs if s.text.strip()]
+
+
+def cut_section(path: Path, start: float, end: float, name: str) -> Path:
+    """Cut [start, end] out of a local video, re-encoding so the cut is frame-accurate."""
+    out = OUT / f"{name}_src.mp4"
+    proc = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start:.2f}", "-i", str(path),
+                           "-t", f"{end - start:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                           "-c:a", "aac", "-b:a", "160k", str(out)], capture_output=True, text=True)
+    if proc.returncode != 0 or not out.exists():
+        raise RuntimeError(f"ffmpeg cut failed: {proc.stderr[-400:]}")
+    return out

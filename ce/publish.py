@@ -32,7 +32,8 @@ def find_key(obj, key: str):
 def caption_for(clip: dict, camp: dict) -> str:
     m = clip["moment"]
     tags = list(dict.fromkeys(camp.get("required_tags", []) + ["#trading" if "trad" in camp.get("niche", "") else "#business"]))
-    return f"{m['title']}\n\nCredit: {camp.get('credit', '')}\n\n" + " ".join(tags)
+    line = f"\n{camp['caption_line']}" if camp.get("caption_line") else ""
+    return f"{m['title']}{line}\n\nCredit: {camp.get('credit', '')}\n\n" + " ".join(tags)
 
 
 def _require_account(platform: str):

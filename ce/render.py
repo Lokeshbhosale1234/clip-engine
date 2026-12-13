@@ -33,6 +33,25 @@ def words_from_cues(cues: list[dict], start: float, end: float) -> list[dict]:
     return out
 
 
+BRAND_FIXES = {"boxable": "BOXABL", "box able": "BOXABL", "boxabl": "BOXABL", "boxables": "BOXABL's",
+               "boxable's": "BOXABL's", "boxabl's": "BOXABL's"}
+
+
+def fix_brand(words: list[dict]) -> list[dict]:
+    """Auto-captions must spell BOXABL correctly (campaign rule). Also merges 'box' + 'able'."""
+    out = []
+    for w in words:
+        key = w["word"].lower().strip(".,!?")
+        if out and key in ("able", "abl") and out[-1]["word"].lower().strip(".,!?") == "box":
+            out[-1] = {**out[-1], "word": "BOXABL", "end": w["end"]}
+            continue
+        if key in BRAND_FIXES:
+            tail = w["word"][len(w["word"].rstrip(".,!?")):]
+            w = {**w, "word": BRAND_FIXES[key] + tail}
+        out.append(w)
+    return out
+
+
 def _ts(t: float) -> str:
     t = max(t, 0)
     h, rem = divmod(t, 3600)
@@ -90,7 +109,7 @@ def render(src: Path, words: list[dict], hook: str, name: str) -> Path:
     W, H, fps = r["width"], r["height"], r["fps"]
     dur = probe_duration(src)
     ass = OUT / f"{name}.ass"
-    ass.write_text(build_ass(words, hook, dur), encoding="utf-8")
+    ass.write_text(build_ass(fix_brand(words), hook, dur), encoding="utf-8")
     out = OUT / f"{name}.mp4"
     # bundled fonts if present, else the system DejaVu fonts (installed by the workflows)
     fontsdir = f":fontsdir='{FONTS.as_posix()}'" if any(FONTS.glob("*.ttf")) else ""

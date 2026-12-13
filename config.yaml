@@ -5,7 +5,7 @@
 campaigns:
   tjr:
     name: "TJR $100K (Reach)"
-    enabled: true
+    enabled: false                # needs 50%+ US/UK/CA/AU/NZ viewers and 5,000 views per clip; nearly out of budget
     content_rewards_url: "https://contentrewards.com/c/campaigns/a2730f07-3202-4e24-8b92-9d7a34e29383"
     rate_per_1k: 0.65
     sources:                      # YouTube channels / playlists to watch for new videos
@@ -21,14 +21,33 @@ campaigns:
     enabled: true
     content_rewards_url: "https://contentrewards.com/c/campaigns/188c3e39-7850-4896-94df-e7a5be0cfec3"
     rate_per_1k: 1.0
-    # BOXABL says to clip from its list of pre-approved YouTube videos (unlocks after joining).
-    # Paste those video URLs here; the channel is a fallback.
-    sources:
-      - "https://www.youtube.com/@Boxabl/videos"
-    max_source_age_days: 3650     # pre-approved videos can be old
-    required_tags: ["#Boxabl"]    # confirm after joining
+    # Footage comes from BOXABL's public Google Drive (no YouTube download needed).
+    # Boxabl Content Drive (NEW): https://drive.google.com/drive/folders/1XrfBdpDgkQb_Dq6ZVZaPeOuLa6ZElwK7
+    drive_files:
+      - {id: "1jVAUxzeUHfwUzebLyohWr5dRvILvTWBB", title: "Joe Rogan and Rick Caruso"}
+      - {id: "1-VsFMbNhQcJq1PP21i4Yfq5S55zBvy6f", title: "Airrack (2)"}
+      - {id: "1AfI_68PoGj17ERPumCTI8ZvtjWkG-DaO", title: "Airrack (3)"}
+      - {id: "19bsSQ2ADsw5sODn4igjbeP0norDNHdhj", title: "Boxabl (4)"}
+      - {id: "1o7PFCdZCiFXmEfL2cIN5tOzAzIQAlqHL", title: "Ellie in Space (5)"}
+      - {id: "1qp0NTbotDIIHsgBWzDeMiW7KBnQJhKsd", title: "Enes Yilmazer (8)"}
+      - {id: "1Fs-njSz479KHNHKQQ4-x30ZuaHQY6kMY", title: "Enes Yilmazer (9)"}
+      - {id: "12abK-dQmsYUqyzXz94iUuM_oEfD2wO-C", title: "FaZe Rug (10)"}
+      - {id: "1JQ6vl8khXe-_CxvsMsuwWobgCoAlAOs-", title: "FaZe Rug (11)"}
+      - {id: "1_ufe5tK2OwBNonAIwiZwQPK2yYDVdplG", title: "FaZe Rug (12)"}
+      - {id: "1OnH2B5N-TaGyHqPdmT0uxdCeA-38FXry", title: "Elon Musk on Boxabl"}
+    sources: []
+    required_tags: ["@boxabl", "#boxabl", "#casita", "#foldablehome"]
     credit: "@boxabl"
+    caption_line: "The BOXABL Casita: a foldable home that ships flat and unfolds on site."
     niche: "Boxabl foldable homes, housing affordability, startup/business"
+    # Campaign rules the moment picker must follow (from the ClipFarm brief, Dec 13 2026)
+    rules: |
+      - Every clip must SHOW THE WHOLE BOXABL HOME (exterior or full walkthrough) and say or show "BOXABL" early,
+        before any small feature, joke or reaction. "Show the whole car, not the cup holder."
+      - Never pick moments with Kanye West, or that mention Boxabl stock, shares, IPO, ticker or investing in Boxabl.
+      - Positive only: nothing mocking Boxabl, the home or the people in it. Nothing political.
+      - Strong hook in the first 2 seconds: the home unfolding, a price reveal, a celebrity reacting, the factory.
+    banned_words: ["kanye", " ye ", "stock", "ticker", "shares", " ipo"]
 
 finding:
   videos_per_run: 2               # new source videos processed per campaign per run
@@ -44,10 +63,13 @@ render:
   caption_words_per_line: 3
 
 publishing:
-  platforms: ["youtube", "instagram"]   # add "tiktok" once connected (TikTok usually allows drafts only)
+  platforms: ["youtube"]                 # add "instagram" once the Wealth Bytes Instagram is connected
   max_posts_per_day: 3                   # per platform, across all campaigns
   youtube_privacy: "public"
   min_gap_minutes: 90                    # spacing between posts
+  # Post only when the US is awake (UTC hours). 13-16 UTC = 8am-noon US Eastern; 22-3 UTC = 5-10pm Eastern.
+  # Early viewers decide who a Short is shown to next, and BOXABL needs 40%+ US/UK/CA/AU viewers.
+  post_hours_utc: [13, 14, 15, 16, 22, 23, 0, 1, 2, 3]
 
 llm:
   provider: "claude_code"         # "claude_code" (your Claude subscription) or "anthropic_api"

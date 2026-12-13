@@ -53,3 +53,20 @@ def test_render_end_to_end():
                            "stream=width,height", "-of", "csv=p=0", str(out)], capture_output=True, text=True).stdout.strip()
     assert dims == "1080,1920"
     assert 3.5 < render.probe_duration(out) < 4.5
+
+
+def test_brand_spelling_fixed_in_captions():
+    words = [{"start": 0, "end": .3, "word": "the"}, {"start": .3, "end": .6, "word": "Boxable"},
+             {"start": .6, "end": .8, "word": "box"}, {"start": .8, "end": 1, "word": "able,"}]
+    assert [w["word"] for w in render.fix_brand(words)] == ["the", "BOXABL", "BOXABL"]
+
+
+def test_banned_moments_dropped():
+    cues = [{"start": 0, "end": 10, "text": "this foldable home is amazing"},
+            {"start": 30, "end": 40, "text": "should you buy boxabl stock"},
+            {"start": 60, "end": 70, "text": "kanye walked in"}]
+    banned = ["kanye", " ye ", "stock", " ipo"]
+    assert not pick.mentions_banned(cues, {"start": 0, "end": 25}, banned)
+    assert pick.mentions_banned(cues, {"start": 25, "end": 50}, banned)
+    assert pick.mentions_banned(cues, {"start": 55, "end": 80}, banned)
+    assert not pick.mentions_banned([{"start": 0, "end": 5, "text": "say goodbye to rent"}], {"start": 0, "end": 5}, banned)
