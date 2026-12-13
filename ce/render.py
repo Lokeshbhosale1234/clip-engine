@@ -135,3 +135,63 @@ def render(src: Path, words: list[dict], hook, name: str) -> Path:
         if out.stat().st_size <= MAX_BYTES:
             break
     return out
+
+
+# ---------- tightening: cut dead air and filler words, with short audio fades at each cut ----------
+
+FILLERS = {"um", "uh", "umm", "uhh", "erm", "er", "ah", "hmm", "mm"}
+
+
+def keep_segments(words: list[dict], duration: float, max_gap: float = 0.45, pad: float = 0.08,
+                  min_piece: float = 0.25) -> list[tuple[float, float]]:
+    """Time ranges to keep: speech with fillers removed and silences longer than max_gap shortened."""
+    spoken = [w for w in words if w["word"].lower().strip(".,!?") not in FILLERS]
+    if not spoken:
+        return [(0.0, duration)]
+    segs = []
+    s, e = max(0.0, spoken[0]["start"] - pad), spoken[0]["end"] + pad
+    for w in spoken[1:]:
+        if w["start"] - e > max_gap - 2 * pad:
+            segs.append((s, e))
+            s = max(e, w["start"] - pad)
+        e = w["end"] + pad
+    segs.append((s, min(e, duration)))
+    # keep a little lead-in if speech starts late, so the clip still opens on a visual
+    if segs[0][0] > 0.6:
+        segs[0] = (segs[0][0] - 0.3, segs[0][1])
+    return [(round(a, 3), round(b, 3)) for a, b in segs if b - a >= min_piece]
+
+
+def remap_words(words: list[dict], segs: list[tuple[float, float]]) -> list[dict]:
+    """Move word timings onto the tightened timeline; words in removed parts are dropped."""
+    out, offset = [], 0.0
+    for a, b in segs:
+        for w in words:
+            if a <= w["start"] < b and w["word"].lower().strip(".,!?") not in FILLERS:
+                out.append({**w, "start": w["start"] - a + offset, "end": min(w["end"], b) - a + offset})
+        offset += b - a
+    return out
+
+
+def tighten(src: Path, words: list[dict], name: str, fade: float = 0.03) -> tuple[Path, list[dict]]:
+    """Cut dead air and fillers out of src. Returns the new file and remapped word timings."""
+    dur = probe_duration(src)
+    segs = keep_segments(words, dur)
+    if len(segs) <= 1 and segs and segs[0][1] - segs[0][0] > dur - 0.3:
+        return src, words
+    parts, labels = [], []
+    for i, (a, b) in enumerate(segs):
+        f = min(fade, (b - a) / 3)
+        parts.append(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS[v{i}]")
+        parts.append(f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d={f:.3f},"
+                     f"afade=t=out:st={b - a - f:.3f}:d={f:.3f}[a{i}]")
+        labels.append(f"[v{i}][a{i}]")
+    fc = ";".join(parts) + f";{''.join(labels)}concat=n={len(segs)}:v=1:a=1[v][a]"
+    out = OUT / f"{name}_tight.mp4"
+    p = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-filter_complex", fc,
+                        "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                        "-c:a", "aac", "-b:a", "160k", str(out)], capture_output=True, text=True)
+    if p.returncode != 0:
+        print("tighten failed, using the untightened clip:", p.stderr[-300:])
+        return src, words
+    return out, remap_words(words, segs)

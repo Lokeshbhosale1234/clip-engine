@@ -5,7 +5,7 @@ Nothing is saved, queued or posted. Run: python -m jobs.test_clip [drive_file_id
 """
 import sys
 
-from ce import pick, render, source, telegram as tg, voice
+from ce import pick, render, source, telegram as tg
 from ce.config import CFG
 
 DEFAULT_FILE = "1OnH2B5N-TaGyHqPdmT0uxdCeA-38FXry"
@@ -18,7 +18,7 @@ def main(file_id: str) -> None:
     cues = source.transcribe_file(local)
     duration = source.probe_duration(local)
     print(f"{title}: {duration:.0f}s, {len(cues)} transcript lines")
-    moments = pick.pick_moments(cues, camp, title, duration, n=1, loop=True, voice=True)
+    moments = pick.pick_moments(cues, camp, title, duration, n=1)
     if not moments:
         tg.send(f"🧪 Test clip: no usable moment found in {tg.esc(title)} ({duration:.0f}s).")
         return
@@ -29,16 +29,13 @@ def main(file_id: str) -> None:
     except Exception as e:
         print("whisper failed, using transcript timings:", e)
         words = render.words_from_cues(cues, m["start"], m["end"])
-    lines = voice.make_lines(m["beats"], "test", m["end"] - m["start"])
-    spoken = voice.caption_words(lines)
-    words = sorted([w for w in words if not any(l["at"] <= w["start"] < l["end"] for l in lines)] + spoken,
-                   key=lambda w: w["start"])
-    out = render.render(src, words, "", "test_clip")  # subtitles only, no top text
-    out = voice.mix(out, lines, "test_clip")
-    beats = "\n".join(f"  {b['at']:>4.1f}s  🎙 {tg.esc(b['text'])}" for b in lines)
-    cap = (f"🧪 <b>TEST — not posted, not saved</b>\nCuriosity loop with AI voice questions · {m['end'] - m['start']:.0f}s "
-           f"from {tg.esc(title)} ({m['start']:.0f}s–{m['end']:.0f}s)\n<b>{tg.esc(m['title'])}</b>\n"
-           f"<pre>{beats}</pre>")
+    before = render.probe_duration(src)
+    tight, tight_words = render.tighten(src, words, "test")
+    after = render.probe_duration(tight)
+    out = render.render(tight, render.fix_brand(tight_words), "", "test_clip")  # subtitles only
+    cap = (f"🧪 <b>TEST — not posted, not saved</b>\nTightened: dead air and um/uh removed, soft fades at cuts\n"
+           f"{before:.1f}s → {after:.1f}s from {tg.esc(title)} ({m['start']:.0f}s–{m['end']:.0f}s)\n"
+           f"<b>{tg.esc(m['title'])}</b>")
     tg.send_clip(out, cap, [])
     print("sent test clip")
 

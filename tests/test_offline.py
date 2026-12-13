@@ -83,3 +83,24 @@ def test_beats_kept_and_clamped():
     good = pick.validate([{"start": 0, "end": 30, "beats": [{"at": 0, "text": "a"}, {"at": 40, "text": "late"},
                                                              {"at": 12, "text": "b"}]}], 100, 20, 58)
     assert [b["text"] for b in good[0]["beats"]] == ["a", "b"]
+
+
+def test_tighten_drops_fillers_and_long_gaps():
+    words = [{"start": 0.0, "end": 0.4, "word": "This"}, {"start": 0.45, "end": 0.8, "word": "house"},
+             {"start": 0.9, "end": 1.1, "word": "um"}, {"start": 3.0, "end": 3.4, "word": "folds"}]
+    segs = render.keep_segments(words, 4.0)
+    assert len(segs) == 2 and segs[0][1] < 1.0 and segs[1][0] > 2.5
+    new = render.remap_words(words, segs)
+    assert [w["word"] for w in new] == ["This", "house", "folds"]
+    assert new[2]["start"] < 1.5
+
+
+def test_tighten_end_to_end():
+    import subprocess
+    src = OUT / "tight_src.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=size=320x240:rate=30",
+                    "-f", "lavfi", "-i", "sine=frequency=440", "-t", "5", "-shortest",
+                    "-c:v", "libx264", "-c:a", "aac", str(src)], check=True)
+    words = [{"start": 0.1, "end": 1.0, "word": "one"}, {"start": 3.5, "end": 4.5, "word": "two"}]
+    out, new = render.tighten(src, words, "t")
+    assert render.probe_duration(out) < 3.2 and [w["word"] for w in new] == ["one", "two"]

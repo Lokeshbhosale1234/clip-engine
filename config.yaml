@@ -63,6 +63,7 @@ render:
   fps: 30
   whisper_model: "small"          # faster-whisper model for word timings
   caption_words_per_line: 3
+  tighten: false                  # cut dead air / um-uh with soft fades (on after test clip approval)
   top_text: false                 # subtitles only; no title text at the top of the video
 
 publishing:
@@ -74,11 +75,6 @@ publishing:
   # 13-16 UTC = 6:30-10:30 PM India = 8 AM-noon US Eastern. (Night slots removed: the 30-minute
   # Content Rewards deadline would be missed while asleep.)
   post_hours_utc: [13, 14, 15, 16]
-
-voice:
-  elevenlabs_voice_id: "nPczCjzI2devNBz1zQrb"   # Brian (same voice as Neural Pulse)
-  elevenlabs_model: "eleven_multilingual_v2"
-  elevenlabs_settings: {stability: 0.35, similarity_boost: 0.8, style: 0.45, use_speaker_boost: true}
 
 llm:
   provider: "claude_code"         # "claude_code" (your Claude subscription) or "anthropic_api"
