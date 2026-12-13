@@ -104,3 +104,10 @@ def test_tighten_end_to_end():
     words = [{"start": 0.1, "end": 1.0, "word": "one"}, {"start": 3.5, "end": 4.5, "word": "two"}]
     out, new = render.tighten(src, words, "t")
     assert render.probe_duration(out) < 3.2 and [w["word"] for w in new] == ["one", "two"]
+
+
+def test_audience_line():
+    from jobs import audience
+    assert "60%" in audience.line("YT", {"US": 50, "IN": 40, "GB": 10}) and "OK" in audience.line("YT", {"US": 50, "IN": 40, "GB": 10})
+    assert "below" in audience.line("YT", {"IN": 90, "US": 10})
+    assert "no viewer data" in audience.line("YT", {})

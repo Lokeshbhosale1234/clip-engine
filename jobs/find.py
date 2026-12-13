@@ -126,6 +126,11 @@ def main() -> None:
         tg.send(f"⚠️ YouTube blocked {blocked} download(s) from GitHub's servers (\"confirm you're not a bot\"). "
                 "Add or refresh the <b>YT_COOKIES</b> secret, then run Find clips again.")
     print(f"sent {total} clip(s) for approval; {blocked} blocked by YouTube")
+    try:
+        from jobs import audience
+        audience.main()  # daily viewer-country check (BOXABL needs 40%+ US/UK/CA/AU)
+    except Exception as e:
+        print("audience check failed:", e)
 
 
 if __name__ == "__main__":
