@@ -1,7 +1,35 @@
 {
   "telegram_offset": 0,
   "paused": false,
-  "seen_sources": [],
-  "clips": [],
+  "seen_sources": [
+    "boxabl:drive:1jVAUxzeUHfwUzebLyohWr5dRvILvTWBB",
+    "boxabl:drive:1-VsFMbNhQcJq1PP21i4Yfq5S55zBvy6f"
+  ],
+  "clips": [
+    {
+      "id": "c19b98ae",
+      "created_at": "2026-12-13T08:35:07+00:00",
+      "status": "pending",
+      "campaign": "boxabl",
+      "source": {
+        "id": "1jVAUxzeUHfwUzebLyohWr5dRvILvTWBB",
+        "url": "https://drive.google.com/file/d/1jVAUxzeUHfwUzebLyohWr5dRvILvTWBB/view",
+        "title": "Joe Rogan and Rick Caruso"
+      },
+      "moment": {
+        "start": 0.0,
+        "end": 24.3,
+        "hook": "HOMES FOR $60K",
+        "title": "The $60K Home Built on a Production Line",
+        "why": "This is the only clip in the transcript that qualifies. It names Boxabl in the first second, gives a price reveal ($60-70K a unit), describes the factory production line and ends on a 30,000-unit cont"
+      },
+      "telegram_message_id": 5,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "file_id": "BAACAgUAAxkDAAMFax5Y7GEerW07oSfFOFZITIJN_fIAAl0lAALdmvFUV4z8TehLvYM9BA"
+    }
+  ],
   "posts": []
 }
