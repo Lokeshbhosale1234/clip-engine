@@ -50,6 +50,16 @@ def validate(moments: list, duration: float | None, lo: int, hi: int) -> list[di
     return good
 
 
+VOICE_LOOP_RULES = """
+Curiosity loop with a VOICE (required): a narrator's voice will ask short questions out loud over the clip,
+and the footage right after each question must answer it, which leads to the next question.
+Write 2-4 "beats": spoken questions/teases (max 9 words each, natural spoken English, American style)
+timed in seconds FROM THE CLIP START. The first beat is at 0.0 and hooks instantly
+(e.g. "Why does Elon Musk live in a box?"). Put later beats in pauses or just before the answer,
+at least 4 seconds apart. The last beat asks the viewer something (e.g. "Would you live in one?").
+Only claim what the footage shows or says. Never mention stock, shares or investing.
+"""
+
 LOOP_RULES = """
 Curiosity loop (required): the clip must feel like a chain of questions and answers so the viewer
 can't stop watching. Choose a moment where the footage itself keeps paying off and opening the next question.
@@ -63,7 +73,7 @@ Each beat replaces the previous one on screen. Keep them factual: only claim wha
 
 
 def pick_moments(cues: list[dict], camp: dict, video_title: str, duration: float | None,
-                 n: int | None = None, loop: bool | None = None) -> list[dict]:
+                 n: int | None = None, loop: bool | None = None, voice: bool = False) -> list[dict]:
     f = CFG["finding"]
     lo, hi = f["min_clip_sec"], f["max_clip_sec"]
     n = n or f["moments_per_video"]
@@ -83,7 +93,7 @@ Rules:
 - No overlapping clips.
 - hook: 2-6 word on-screen title in CAPS-friendly words, no emojis, no hashtags.
 - title: a curiosity-driving post title under 80 characters.
-{LOOP_RULES if loop else ''}
+{(VOICE_LOOP_RULES if voice else LOOP_RULES) if loop else ''}
 Return JSON only:
 {{"moments": [{{"start": 123.4, "end": 170.2, "hook": "...", "title": "...", "why": "..."{', "beats": [{"at": 0.0, "text": "..."}, {"at": 7.5, "text": "..."}]' if loop else ''}}}]}}"""
     data = llm.ask_json(SYSTEM, prompt)
