@@ -4,6 +4,7 @@ Run from GitHub: Actions -> Connect accounts -> Run workflow (choose youtube or 
 Open the link, sign in with the CLIP account (not Neural Pulse), then run "Check setup".
 """
 import os
+import time
 import sys
 
 from ce import telegram as tg
@@ -22,7 +23,8 @@ def main(slug: str) -> None:
     items = getattr(configs, "items", None) or []
     if not items:
         raise RuntimeError(f"No Composio auth config for {slug}. Connect it once from the Composio dashboard.")
-    req = c.connected_accounts.link(user_id, items[0].id, allow_multiple=True, alias=f"wealth-bytes-{slug}")
+    req = c.connected_accounts.link(user_id, items[0].id, allow_multiple=True,
+                                       alias=f"wealth-bytes-{slug}-{int(time.time())}")
     msg = (f"🔗 <b>Connect {tg.esc(LABELS[slug])}</b>\n{tg.esc(req.redirect_url)}\n\n"
            "Link expires in about 10 minutes. Then run <b>Check setup</b>.")
     print(msg)
