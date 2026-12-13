@@ -1,13 +1,12 @@
 name: Find clips
-# Scheduled runs are OFF until setup is done. To turn on, uncomment the schedule lines.
 on:
-  # schedule:
-  #   - cron: "15 */6 * * *"   # every 6 hours
+  schedule:
+    - cron: "15 */6 * * *"   # every 6 hours
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: clip-engine-find
+  group: clip-engine-state   # find + process never run at the same time (both save data/state.json)
   cancel-in-progress: false
 jobs:
   run:

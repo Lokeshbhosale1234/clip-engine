@@ -1,13 +1,12 @@
 name: Process approvals & post
-# Scheduled runs are OFF until setup is done. To turn on, uncomment the schedule lines.
 on:
-  # schedule:
-  #   - cron: "*/10 * * * *"   # every 10 minutes
+  schedule:
+    - cron: "*/10 * * * *"   # every 10 minutes
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: clip-engine-process
+  group: clip-engine-state   # find + process never run at the same time (both save data/state.json)
   cancel-in-progress: false
 jobs:
   run:

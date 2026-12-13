@@ -67,9 +67,10 @@ publishing:
   max_posts_per_day: 3                   # per platform, across all campaigns
   youtube_privacy: "public"
   min_gap_minutes: 90                    # spacing between posts
-  # Post only when the US is awake (UTC hours). 13-16 UTC = 8am-noon US Eastern; 22-3 UTC = 5-10pm Eastern.
-  # Early viewers decide who a Short is shown to next, and BOXABL needs 40%+ US/UK/CA/AU viewers.
-  post_hours_utc: [13, 14, 15, 16, 22, 23, 0, 1, 2, 3]
+  # Post only when the US is awake AND you're awake to submit the link within 30 minutes.
+  # 13-16 UTC = 6:30-10:30 PM India = 8 AM-noon US Eastern. (Night slots removed: the 30-minute
+  # Content Rewards deadline would be missed while asleep.)
+  post_hours_utc: [13, 14, 15, 16]
 
 llm:
   provider: "claude_code"         # "claude_code" (your Claude subscription) or "anthropic_api"
