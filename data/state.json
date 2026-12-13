@@ -3,7 +3,9 @@
   "paused": false,
   "seen_sources": [
     "boxabl:drive:1jVAUxzeUHfwUzebLyohWr5dRvILvTWBB",
-    "boxabl:drive:1-VsFMbNhQcJq1PP21i4Yfq5S55zBvy6f"
+    "boxabl:drive:1-VsFMbNhQcJq1PP21i4Yfq5S55zBvy6f",
+    "boxabl:drive:19UfzvZwtPFBq9CikyqBCZwYeBMxq7cwP",
+    "boxabl:drive:1UV6vp1eyvYVgKT93X_ABrm0T55ewijF_"
   ],
   "clips": [
     {
@@ -58,6 +60,214 @@
       "errors": [],
       "approved_at": "2026-12-13T17:30:41+00:00",
       "file_id": "BAACAgUAAxkDAAMMax7WROSAMR13gPF1GN6jp-h_a14AAoAmAALdmvFUqTQk76lY9-49BA"
+    },
+    {
+      "id": "40960d1e",
+      "created_at": "2026-12-13T17:46:48+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "19UfzvZwtPFBq9CikyqBCZwYeBMxq7cwP",
+        "url": "https://drive.google.com/file/d/19UfzvZwtPFBq9CikyqBCZwYeBMxq7cwP/view",
+        "title": "Inside Elon Musk's Famous $50,000 Tiny Home"
+      },
+      "moment": {
+        "start": 1.8,
+        "end": 51.0,
+        "hook": "A HOME IN UNDER AN HOUR",
+        "beats": [],
+        "title": "This $50K home builds in under an hour and ships anywhere",
+        "why": "Opens on a bold time claim, names Boxabl early, then gives the under-$50K price and the 'ships anywhere' payoff. It triggers disbelief about speed and price."
+      },
+      "telegram_message_id": 13,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-13T17:48:29+00:00",
+      "file_id": "BAACAgUAAxkDAAMNax7acoYhFiReLA6I7Jy456LCDzsAAocmAALdmvFUCR9rP_-HPm09BA"
+    },
+    {
+      "id": "9c629ad6",
+      "created_at": "2026-12-13T17:48:35+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "19UfzvZwtPFBq9CikyqBCZwYeBMxq7cwP",
+        "url": "https://drive.google.com/file/d/19UfzvZwtPFBq9CikyqBCZwYeBMxq7cwP/view",
+        "title": "Inside Elon Musk's Famous $50,000 Tiny Home"
+      },
+      "moment": {
+        "start": 532.6,
+        "end": 577.0,
+        "hook": "THE HOME STARTS AT $49K",
+        "beats": [],
+        "title": "A real house for about $49,000? Here's the Boxabl Casita lineup",
+        "why": "This is the price reveal, the strongest viewer signal. It adds the stackable Lego-style sizes, which makes people ask what they could build. It needs a BOXABL text overlay and a whole-home visual, bec"
+      },
+      "telegram_message_id": 14,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-13T17:50:10+00:00",
+      "file_id": "BAACAgUAAxkDAAMOax7a1XjxBO-BlBWNDYduPHFRPvQAAokmAALdmvFUGp_6FE_7uNY9BA"
+    },
+    {
+      "id": "b5fe7200",
+      "created_at": "2026-12-13T17:50:13+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "19UfzvZwtPFBq9CikyqBCZwYeBMxq7cwP",
+        "url": "https://drive.google.com/file/d/19UfzvZwtPFBq9CikyqBCZwYeBMxq7cwP/view",
+        "title": "Inside Elon Musk's Famous $50,000 Tiny Home"
+      },
+      "moment": {
+        "start": 446.0,
+        "end": 488.0,
+        "hook": "A HOME EVERY 15 MINUTES",
+        "beats": [],
+        "title": "Boxabl wants to build a whole home every 15 minutes",
+        "why": "A factory-scale claim (a home every 90 minutes now, 15 minutes later) triggers surprise and debate about whether housing can be mass-produced. It names Boxabl early and shows the factory."
+      },
+      "telegram_message_id": 15,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-13T17:51:39+00:00",
+      "file_id": "BAACAgUAAxkDAAMPax7bLidefPz64VKzSKj017e6YH0AAoomAALdmvFUd2AnNGQFp7U9BA"
+    },
+    {
+      "id": "b18be218",
+      "created_at": "2026-12-13T17:51:43+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "19UfzvZwtPFBq9CikyqBCZwYeBMxq7cwP",
+        "url": "https://drive.google.com/file/d/19UfzvZwtPFBq9CikyqBCZwYeBMxq7cwP/view",
+        "title": "Inside Elon Musk's Famous $50,000 Tiny Home"
+      },
+      "moment": {
+        "start": 728.4,
+        "end": 767.5,
+        "hook": "IT UNFOLDS INTO THIS",
+        "beats": [],
+        "title": "Inside the Boxabl Casita: 9.5 ft ceilings from a box on a trailer",
+        "why": "This is the box-to-home transformation payoff and a 'bigger than it looks' reveal, with tall ceilings and big windows. It's a whole-home walkthrough that names Boxabl in the first line."
+      },
+      "telegram_message_id": 16,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-13T17:52:50+00:00",
+      "file_id": "BAACAgUAAxkDAAMQax7bdKI7gMoWN477OrymQWufyroAAo4mAALdmvFUGQdkpwigY349BA"
+    },
+    {
+      "id": "4fbdd649",
+      "created_at": "2026-12-13T17:54:14+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "1UV6vp1eyvYVgKT93X_ABrm0T55ewijF_",
+        "url": "https://drive.google.com/file/d/1UV6vp1eyvYVgKT93X_ABrm0T55ewijF_/view",
+        "title": "The Real Cost of Elon Musk's $50,000 Boxabl Casita"
+      },
+      "moment": {
+        "start": 0.0,
+        "end": 28.4,
+        "hook": "ELON'S BOXABL CASITA",
+        "beats": [],
+        "title": "What Elon Musk's $50K Boxabl Casita REALLY costs",
+        "why": "Opens on the Elon angle and the Boxabl name, then promises a real-cost answer. That sets up comments about the price and Elon living in one."
+      },
+      "telegram_message_id": 17,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-13T17:55:09+00:00",
+      "file_id": "BAACAgUAAxkDAAMRax7b_80TASd4tiqnsJL500KGjQoAApEmAALdmvFUx1tJcHvR58A9BA"
+    },
+    {
+      "id": "665660ab",
+      "created_at": "2026-12-13T17:55:11+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "1UV6vp1eyvYVgKT93X_ABrm0T55ewijF_",
+        "url": "https://drive.google.com/file/d/1UV6vp1eyvYVgKT93X_ABrm0T55ewijF_/view",
+        "title": "The Real Cost of Elon Musk's $50,000 Boxabl Casita"
+      },
+      "moment": {
+        "start": 92.6,
+        "end": 146.3,
+        "hook": "$133/SQFT IS A TRAP",
+        "beats": [],
+        "title": "Why price per square foot is the wrong way to judge a Boxabl",
+        "why": "It puts the Boxabl Casita's $50K against an $83K home that costs less per square foot. That money contrast is a bold, debatable take that gets people arguing in the comments."
+      },
+      "telegram_message_id": 18,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-13T17:57:02+00:00",
+      "file_id": "BAACAgUAAxkDAAMSax7ccSeoxL0TYvb1gS7ViOUIKGcAApMmAALdmvFUcpVzwTlPwh09BA"
+    },
+    {
+      "id": "355d59af",
+      "created_at": "2026-12-13T17:57:06+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "1UV6vp1eyvYVgKT93X_ABrm0T55ewijF_",
+        "url": "https://drive.google.com/file/d/1UV6vp1eyvYVgKT93X_ABrm0T55ewijF_/view",
+        "title": "The Real Cost of Elon Musk's $50,000 Boxabl Casita"
+      },
+      "moment": {
+        "start": 433.6,
+        "end": 489.5,
+        "hook": "THE REAL ALL-IN PRICE",
+        "beats": [],
+        "title": "I priced a $50K Boxabl Casita all-in. The total surprised me",
+        "why": "The itemized total of $73,063.87 pays off the title's question. It is a number viewers will check against their own area and comment on."
+      },
+      "telegram_message_id": 19,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-13T17:58:37+00:00",
+      "file_id": "BAACAgUAAxkDAAMTax7cz7xPB4b1ftj2Mo0nF_E5qtcAApQmAALdmvFUi1g-dx_IvuI9BA"
+    },
+    {
+      "id": "855656e1",
+      "created_at": "2026-12-13T17:58:39+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "1UV6vp1eyvYVgKT93X_ABrm0T55ewijF_",
+        "url": "https://drive.google.com/file/d/1UV6vp1eyvYVgKT93X_ABrm0T55ewijF_/view",
+        "title": "The Real Cost of Elon Musk's $50,000 Boxabl Casita"
+      },
+      "moment": {
+        "start": 502.2,
+        "end": 541.5,
+        "hook": "IS BOXABL STILL AFFORDABLE?",
+        "beats": [],
+        "title": "A $229,600 single-wide vs a $50K Boxabl Casita",
+        "why": "The 3x price contrast gives a clear verdict that works with no context. It invites 'would you live in this?' replies."
+      },
+      "telegram_message_id": 20,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-13T17:59:40+00:00",
+      "file_id": "BAACAgUAAxkDAAMUax7dDzsJITMFf_N83aHJGLxDXDUAApYmAALdmvFUoSpKZkT0Mpc9BA"
     }
   ],
   "posts": []
