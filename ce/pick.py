@@ -76,6 +76,7 @@ Timed transcript (seconds in brackets):
 
 Pick the {n} best moments to post as separate vertical clips.
 {('Campaign rules (a clip that breaks these is not paid):' + chr(10) + camp['rules']) if camp.get('rules') else ''}
+{('Pick the moments viewers react to most. Rank candidates by these signals and choose the strongest:' + chr(10) + camp['viral_signals']) if camp.get('viral_signals') else ''}
 Rules:
 - Each clip {lo}-{hi} seconds long. Start on the first word of a sentence, end after a finished thought.
 - The first 2 seconds must hook a scroller (bold claim, question, number, conflict).
@@ -85,7 +86,7 @@ Rules:
 - title: a curiosity-driving post title under 80 characters.
 {LOOP_RULES if loop else ''}
 Return JSON only:
-{{"moments": [{{"start": 123.4, "end": 170.2, "hook": "...", "title": "...", "why": "..."{', "beats": [{"at": 0.0, "text": "..."}, {"at": 7.5, "text": "..."}]' if loop else ''}}}]}}"""
+{{"moments": [{{"start": 123.4, "end": 170.2, "hook": "...", "title": "...", "why": "which viewer reaction this triggers and why"{', "beats": [{"at": 0.0, "text": "..."}, {"at": 7.5, "text": "..."}]' if loop else ''}}}]}}"""
     data = llm.ask_json(SYSTEM, prompt)
     moments = data.get("moments", data) if isinstance(data, dict) else data
     good = validate(moments, duration, lo, hi)

@@ -24,6 +24,20 @@ campaigns:
     # Footage comes from BOXABL's public Google Drive (no YouTube download needed).
     # Boxabl Content Drive (NEW): https://drive.google.com/drive/folders/1XrfBdpDgkQb_Dq6ZVZaPeOuLa6ZElwK7
     drive_files:
+      # Longer videos from BOXABL's main Drive ("BOXABL Content"): home tours, factory updates, Elon Casita tours.
+      # Each gives several clips. https://drive.google.com/drive/folders/14hsa8iKW0kFY9yAZBTsTUvxr_lgoGelk
+      - {id: "19UfzvZwtPFBq9CikyqBCZwYeBMxq7cwP", title: "Inside Elon Musk's Famous $50,000 Tiny Home"}
+      - {id: "1UV6vp1eyvYVgKT93X_ABrm0T55ewijF_", title: "The Real Cost of Elon Musk's $50,000 Boxabl Casita"}
+      - {id: "1B5ongVEt8FqerK0hfQw2VVhyb5S_E-xc", title: "Visiting Elon Musk's $50,000 Tiny Home! SHOCKING"}
+      - {id: "1xXO8Mw5XgOjMeU2s6uoaTDKla66AHmvX", title: "Touring NEW BOXABL 2-STORY HOME in Las Vegas!"}
+      - {id: "1biev8K2DCm31xvCUM5y3etMneVKeEAGc", title: "Is the Boxabl Casita ACTUALLY Affordable"}
+      - {id: "1lwtGTL2epL8hlEnxV9vINQN42jTu3c65", title: "Touring Elon Musk's $50,000 Tiny Home"}
+      - {id: "1nJQc6zPmBxYHgr6-iQfG48akud7J-uRd", title: "Touring the Famous $50,000 Boxabl Casita in Las Vegas"}
+      - {id: "1F1xT9gRndgq9Hlku3iZnLuh1Jv5sOl0u", title: "Touring Elon Musk's $50,000 Tiny Home (ADU)"}
+      - {id: "1pF1bb1_-k91BY-KAOB4F-H7Ubvj7I3I_", title: "Ep. 7 BOXABL Factory Update 2025 - Phase 2"}
+      - {id: "1drtfuMpru5OHpJMeTSRfvyCsxYCmOhdZ", title: "Ep. 6 BOXABL Factory Update 2024 - 550 Casitas Produced"}
+      - {id: "18BL24uFGteI0gef07zToTupnbdSJtJEg", title: "I Survived The World's Smallest Hotel Room"}
+      # Short clips from "Boxabl Content Drive (NEW)" (mostly under a minute; at most one clip each)
       - {id: "1jVAUxzeUHfwUzebLyohWr5dRvILvTWBB", title: "Joe Rogan and Rick Caruso"}
       - {id: "1-VsFMbNhQcJq1PP21i4Yfq5S55zBvy6f", title: "Airrack (2)"}
       - {id: "1AfI_68PoGj17ERPumCTI8ZvtjWkG-DaO", title: "Airrack (3)"}
@@ -47,6 +61,14 @@ campaigns:
       - Never pick moments with Kanye West, or that mention Boxabl stock, shares, IPO, ticker or investing in Boxabl.
       - Positive only: nothing mocking Boxabl, the home or the people in it. Nothing political.
       - Strong hook in the first 2 seconds: the home unfolding, a price reveal, a celebrity reacting, the factory.
+    # What makes viewers react (from what's going viral for BOXABL right now, Dec 2026). The picker ranks moments by these.
+    viral_signals: |
+      - Price reveals and money contrasts: "only $50K", "less than a car", "cheaper than rent", billionaire vs tiny home.
+      - Elon Musk / celebrity angle: Elon's Casita, a famous person's honest reaction ("this is insane", laughing, shock).
+      - The transformation: the house unfolding, arriving on a truck, going from box to home.
+      - Surprise and disbelief: "wait, THIS is the whole house?", hidden features, it's bigger than it looks.
+      - Strong emotion or debate: excitement, a bold opinion, "would you live in this?" moments that make people comment.
+      - Skip slow parts: intros, sponsor reads, small talk, technical specs with no payoff.
     banned_words: ["kanye", " ye ", "stock", "ticker", "shares", " ipo"]
 
 finding:
