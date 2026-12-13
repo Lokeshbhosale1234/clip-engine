@@ -1,4 +1,5 @@
 name: Find clips
+# Schedule registered by the repo owner's commit (schedules from app/bot pushes may not fire).
 on:
   schedule:
     - cron: "15 */6 * * *"   # every 6 hours

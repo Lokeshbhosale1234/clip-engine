@@ -1,4 +1,5 @@
 name: Process approvals & post
+# Schedule registered by the repo owner's commit (schedules from app/bot pushes may not fire).
 on:
   schedule:
     - cron: "*/10 * * * *"   # every 10 minutes
