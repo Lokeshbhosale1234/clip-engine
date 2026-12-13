@@ -63,7 +63,7 @@ render:
   caption_words_per_line: 3
 
 publishing:
-  platforms: ["youtube"]                 # add "instagram" once the Wealth Bytes Instagram is connected
+  platforms: ["youtube", "instagram"]     # Wealth Bytes YouTube + @wealthbytes.clips (both found automatically)
   max_posts_per_day: 3                   # per platform, across all campaigns
   youtube_privacy: "public"
   min_gap_minutes: 90                    # spacing between posts
