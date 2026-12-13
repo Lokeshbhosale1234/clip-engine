@@ -5,7 +5,7 @@ post is refused, so clips can never land on Neural Pulse by accident.
 """
 from pathlib import Path
 
-from .composio_client import ComposioError, run, youtube_account
+from .composio_client import ComposioError, run, youtube_account, instagram_account
 from .config import CFG, env
 
 ACCOUNT_SECRET = {"youtube": "COMPOSIO_YOUTUBE_ACCOUNT_ID",
@@ -39,6 +39,9 @@ def caption_for(clip: dict, camp: dict) -> str:
 def _require_account(platform: str):
     if platform == "youtube":
         youtube_account()  # raises unless a connection owns the Wealth Bytes channel
+        return
+    if platform == "instagram":
+        instagram_account()  # raises unless a connection is @wealthbytes.clips
         return
     if not env(ACCOUNT_SECRET[platform], required=False):
         raise ComposioError(f"{ACCOUNT_SECRET[platform]} is not set — refusing to post so it can't go to Neural Pulse.")

@@ -19,6 +19,11 @@ def main() -> None:
         print("YouTube clip channel ->", youtube_account())
     except Exception as e:
         print("YouTube clip channel -> NOT FOUND:", e)
+    try:
+        from ce.composio_client import instagram_account
+        print("Instagram clip account ->", instagram_account())
+    except Exception as e:
+        print("Instagram clip account -> NOT FOUND:", e)
     for name in ("COMPOSIO_YOUTUBE_ACCOUNT_ID", "COMPOSIO_INSTAGRAM_ACCOUNT_ID", "COMPOSIO_TIKTOK_ACCOUNT_ID"):
         print(f"{name}: {'set' if env(name, required=False) else 'NOT SET'}")
 

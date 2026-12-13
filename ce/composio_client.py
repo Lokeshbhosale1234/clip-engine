@@ -7,6 +7,7 @@ Secrets used:
   YouTube: found automatically by channel id (CLIP_CHANNEL_ID below).
   COMPOSIO_INSTAGRAM_ACCOUNT_ID / COMPOSIO_TIKTOK_ACCOUNT_ID - pin the clip accounts (ca_...).
 """
+import json
 import time
 from functools import lru_cache
 
@@ -55,11 +56,37 @@ def youtube_account() -> str:
                         f"(checked {ids}). Run the 'Connect accounts' workflow. Refusing to upload.")
 
 
+# The Wealth Bytes Instagram. Matched by username, so clips can never go to @neural_pulse.in.
+CLIP_INSTAGRAM_USERNAME = "wealthbytes.clips"
+
+
+@lru_cache(maxsize=1)
+def instagram_account() -> str:
+    pinned = env("COMPOSIO_INSTAGRAM_ACCOUNT_ID", required=False)
+    if pinned:
+        return pinned
+    uid = env("COMPOSIO_USER_ID", required=False) or "default"
+    res = client().connected_accounts.list(user_ids=[uid], toolkit_slugs=["instagram"], statuses=["ACTIVE"])
+    ids = [a.id for a in (getattr(res, "items", None) or [])]
+    for ca in ids:
+        try:
+            r = client().tools.execute("INSTAGRAM_GET_USER_INFO", {"ig_user_id": "me", "fields": "id,username"},
+                                       user_id=uid, connected_account_id=ca, dangerously_skip_version_check=True)
+        except Exception as e:
+            print(f"[composio] couldn't check Instagram account {ca}: {e}")
+            continue
+        if f'"{CLIP_INSTAGRAM_USERNAME}"' in json.dumps(r.get("data")) or f"'{CLIP_INSTAGRAM_USERNAME}'" in str(r.get("data")):
+            print(f"[composio] using Instagram account {ca} for @{CLIP_INSTAGRAM_USERNAME}")
+            return ca
+    raise ComposioError(f"No connected Instagram account is @{CLIP_INSTAGRAM_USERNAME} (checked {ids}). "
+                        "Run the 'Connect accounts' workflow with platform instagram. Refusing to post.")
+
+
 def _account_for(slug: str) -> str | None:
     if slug.startswith("YOUTUBE_"):
         return youtube_account()
     if slug.startswith("INSTAGRAM_"):
-        return env("COMPOSIO_INSTAGRAM_ACCOUNT_ID", required=False) or None
+        return instagram_account()
     if slug.startswith("TIKTOK_"):
         return env("COMPOSIO_TIKTOK_ACCOUNT_ID", required=False) or None
     return None
