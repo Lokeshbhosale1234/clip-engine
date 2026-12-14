@@ -49,6 +49,9 @@ def youtube_account() -> str:
         except Exception as e:
             print(f"[composio] couldn't check YouTube account {ca}: {e}")
             continue
+        if "quotaExceeded" in str(r) or "exceeded your" in str(r):
+            raise ComposioError("YouTube daily upload quota is used up (it resets around 1:30 PM India time). "
+                                "This clip was not uploaded to YouTube.")
         if CLIP_CHANNEL_ID in str(r.get("data")):
             print(f"[composio] using YouTube account {ca} for channel {CLIP_CHANNEL_ID}")
             return ca
