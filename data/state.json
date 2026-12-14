@@ -38,7 +38,7 @@
     {
       "id": "f9afb005",
       "created_at": "2026-12-13T17:29:38+00:00",
-      "status": "approved",
+      "status": "posted",
       "campaign": "boxabl",
       "source": {
         "id": "1jVAUxzeUHfwUzebLyohWr5dRvILvTWBB",
@@ -55,8 +55,11 @@
       },
       "telegram_message_id": 12,
       "file_message_id": null,
-      "links": {},
-      "posted_at": null,
+      "links": {
+        "youtube": "https://www.youtube.com/shorts/0X_6MKimb4U",
+        "instagram": "https://www.instagram.com/reel/Dg6OrzlI1qn/"
+      },
+      "posted_at": "2026-12-14T06:34:03+05:30",
       "errors": [],
       "approved_at": "2026-12-13T17:30:41+00:00",
       "file_id": "BAACAgUAAxkDAAMMax7WROSAMR13gPF1GN6jp-h_a14AAoAmAALdmvFUqTQk76lY9-49BA"
