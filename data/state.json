@@ -67,7 +67,7 @@
     {
       "id": "40960d1e",
       "created_at": "2026-12-13T17:46:48+00:00",
-      "status": "approved",
+      "status": "posted",
       "campaign": "boxabl",
       "source": {
         "id": "19UfzvZwtPFBq9CikyqBCZwYeBMxq7cwP",
@@ -84,9 +84,13 @@
       },
       "telegram_message_id": 13,
       "file_message_id": null,
-      "links": {},
-      "posted_at": null,
-      "errors": [],
+      "links": {
+        "instagram": "https://www.instagram.com/reel/Dg6Vi5lMkCD/"
+      },
+      "posted_at": "2026-12-14T07:34:02+05:30",
+      "errors": [
+        "youtube: No connected YouTube account owns the Wealth Bytes channel UCCnNQGWtVj7wpwcD1aySeOw (checked ['ca_OjK0euyu1pvx', 'ca_ILigkfS_yDRR']). Run the 'Connect accounts' workflow. Refusing to upload."
+      ],
       "approved_at": "2026-12-13T17:48:29+00:00",
       "file_id": "BAACAgUAAxkDAAMNax7acoYhFiReLA6I7Jy456LCDzsAAocmAALdmvFUCR9rP_-HPm09BA"
     },
