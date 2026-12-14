@@ -1,6 +1,6 @@
 {
   "telegram_offset": 0,
-  "paused": true,
+  "paused": false,
   "seen_sources": [
     "boxabl:drive:1jVAUxzeUHfwUzebLyohWr5dRvILvTWBB",
     "boxabl:drive:1-VsFMbNhQcJq1PP21i4Yfq5S55zBvy6f",
