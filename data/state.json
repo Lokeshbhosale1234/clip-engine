@@ -1,6 +1,6 @@
 {
   "telegram_offset": 0,
-  "paused": false,
+  "paused": true,
   "seen_sources": [
     "boxabl:drive:1jVAUxzeUHfwUzebLyohWr5dRvILvTWBB",
     "boxabl:drive:1-VsFMbNhQcJq1PP21i4Yfq5S55zBvy6f",
@@ -297,7 +297,7 @@
         "end": 45.7,
         "hook": "ELON'S $50,000 HOME",
         "beats": [],
-        "title": "Elon Musk reportedly lives in this $50K tiny home 👀",
+        "title": "Elon Musk reportedly lives in this $50K tiny home \ud83d\udc40",
         "why": "Opens with a price reveal and a billionaire-vs-tiny-home contrast. Boxabl is named right away, and the Elon angle plus the disbelief that a home can cost $50K invite comments."
       },
       "telegram_message_id": 24,
