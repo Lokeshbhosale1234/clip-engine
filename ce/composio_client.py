@@ -37,11 +37,9 @@ CLIP_CHANNEL_ID = "UCCnNQGWtVj7wpwcD1aySeOw"
 @lru_cache(maxsize=1)
 def youtube_account() -> str:
     pinned = env("COMPOSIO_YOUTUBE_ACCOUNT_ID", required=False)
-    if pinned:
-        return pinned
     uid = env("COMPOSIO_USER_ID", required=False) or "default"
     res = client().connected_accounts.list(user_ids=[uid], toolkit_slugs=["youtube"], statuses=["ACTIVE"])
-    ids = [a.id for a in (getattr(res, "items", None) or [])]
+    ids = [pinned] if pinned else [a.id for a in (getattr(res, "items", None) or [])]
     for ca in ids:
         try:
             r = client().tools.execute("YOUTUBE_LIST_CHANNELS", {"part": "id", "mine": True}, user_id=uid,
@@ -52,7 +50,7 @@ def youtube_account() -> str:
         if "quotaExceeded" in str(r) or "exceeded your" in str(r):
             raise ComposioError("YouTube daily upload quota is used up (it resets around 1:30 PM India time). "
                                 "This clip was not uploaded to YouTube.")
-        if CLIP_CHANNEL_ID in str(r.get("data")):
+        if CLIP_CHANNEL_ID in str(r.get("data")) and "UCdPZSQKZPx4HjLdt9cTonFQ" not in str(r.get("data")):  # never the Neural Pulse channel
             print(f"[composio] using YouTube account {ca} for channel {CLIP_CHANNEL_ID}")
             return ca
     raise ComposioError(f"No connected YouTube account owns the Wealth Bytes channel {CLIP_CHANNEL_ID} "
@@ -66,11 +64,9 @@ CLIP_INSTAGRAM_USERNAME = "wealthbytes.clips"
 @lru_cache(maxsize=1)
 def instagram_account() -> str:
     pinned = env("COMPOSIO_INSTAGRAM_ACCOUNT_ID", required=False)
-    if pinned:
-        return pinned
     uid = env("COMPOSIO_USER_ID", required=False) or "default"
     res = client().connected_accounts.list(user_ids=[uid], toolkit_slugs=["instagram"], statuses=["ACTIVE"])
-    ids = [a.id for a in (getattr(res, "items", None) or [])]
+    ids = [pinned] if pinned else [a.id for a in (getattr(res, "items", None) or [])]
     for ca in ids:
         try:
             r = client().tools.execute("INSTAGRAM_GET_USER_INFO", {"ig_user_id": "me", "fields": "id,username"},
@@ -78,9 +74,10 @@ def instagram_account() -> str:
         except Exception as e:
             print(f"[composio] couldn't check Instagram account {ca}: {e}")
             continue
-        if f'"{CLIP_INSTAGRAM_USERNAME}"' in json.dumps(r.get("data")) or f"'{CLIP_INSTAGRAM_USERNAME}'" in str(r.get("data")):
+        if "neural_pulse.in" not in str(r.get("data")) and f'"{CLIP_INSTAGRAM_USERNAME}"' in json.dumps(r.get("data")) or f"'{CLIP_INSTAGRAM_USERNAME}'" in str(r.get("data")):
             print(f"[composio] using Instagram account {ca} for @{CLIP_INSTAGRAM_USERNAME}")
             return ca
+        print(f"[composio] Instagram account {ca} is not @{CLIP_INSTAGRAM_USERNAME}: {str(r)[:300]}")
     raise ComposioError(f"No connected Instagram account is @{CLIP_INSTAGRAM_USERNAME} (checked {ids}). "
                         "Run the 'Connect accounts' workflow with platform instagram. Refusing to post.")
 
