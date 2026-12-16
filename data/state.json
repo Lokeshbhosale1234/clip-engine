@@ -11,7 +11,9 @@
     "boxabl:drive:1biev8K2DCm31xvCUM5y3etMneVKeEAGc",
     "boxabl:drive:1lwtGTL2epL8hlEnxV9vINQN42jTu3c65",
     "boxabl:drive:1nJQc6zPmBxYHgr6-iQfG48akud7J-uRd",
-    "boxabl:drive:1F1xT9gRndgq9Hlku3iZnLuh1Jv5sOl0u"
+    "boxabl:drive:1F1xT9gRndgq9Hlku3iZnLuh1Jv5sOl0u",
+    "boxabl:drive:1pF1bb1_-k91BY-KAOB4F-H7Ubvj7I3I_",
+    "boxabl:drive:1drtfuMpru5OHpJMeTSRfvyCsxYCmOhdZ"
   ],
   "clips": [
     {
@@ -505,6 +507,188 @@
       "errors": [],
       "approved_at": "2026-12-14T04:01:06+00:00",
       "file_id": "BAACAgUAAxkDAAMfax9qDDldv64sylcaghIFNQfWIMAAApskAALdmvlUi0DQk0OuERM9BA"
+    },
+    {
+      "id": "476a879e",
+      "created_at": "2026-12-16T17:13:23+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "1pF1bb1_-k91BY-KAOB4F-H7Ubvj7I3I_",
+        "url": "https://drive.google.com/file/d/1pF1bb1_-k91BY-KAOB4F-H7Ubvj7I3I_/view",
+        "title": "Ep. 7 BOXABL Factory Update 2025 - Phase 2"
+      },
+      "moment": {
+        "start": 56.3,
+        "end": 112.3,
+        "hook": "NO PERMIT. NO FOUNDATION.",
+        "beats": [],
+        "title": "The cheapest BOXABL home yet needs no foundation or permit",
+        "why": "Triggers the price and affordability reaction and surprise at a full home with kitchen, bath and bed that skips a foundation and permit. It names BOXABL in the first line and ends on the 'everyone wan"
+      },
+      "telegram_message_id": 49,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-16T17:15:53+00:00",
+      "file_id": "BAACAgUAAxkDAAMxayLHTu7iv4vQGGmYuX6s7I6Cn04AAsYoAAJF0xFVAhMoUE7F6bM9BA"
+    },
+    {
+      "id": "5a60930c",
+      "created_at": "2026-12-16T17:15:58+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "1pF1bb1_-k91BY-KAOB4F-H7Ubvj7I3I_",
+        "url": "https://drive.google.com/file/d/1pF1bb1_-k91BY-KAOB4F-H7Ubvj7I3I_/view",
+        "title": "Ep. 7 BOXABL Factory Update 2025 - Phase 2"
+      },
+      "moment": {
+        "start": 293.6,
+        "end": 340.4,
+        "hook": "BOXABL 3.0 IS LEGO HOUSES",
+        "beats": [],
+        "title": "BOXABL 3.0: a 3-story home built like Legos",
+        "why": "Triggers disbelief that a stacked, factory-built house has 10-foot ceilings and huge windows. The exterior and walkthrough show the whole home, and 'BOXABL 3.0' is said in the first seconds."
+      },
+      "telegram_message_id": 50,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-16T17:18:14+00:00",
+      "file_id": "BAACAgUAAxkDAAMyayLH2TS9UB6VI5_1pSuBgNKeEIgAAsgoAAJF0xFVKoc4rTSU82w9BA"
+    },
+    {
+      "id": "c1a09c4e",
+      "created_at": "2026-12-16T17:18:17+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "1pF1bb1_-k91BY-KAOB4F-H7Ubvj7I3I_",
+        "url": "https://drive.google.com/file/d/1pF1bb1_-k91BY-KAOB4F-H7Ubvj7I3I_/view",
+        "title": "Ep. 7 BOXABL Factory Update 2025 - Phase 2"
+      },
+      "moment": {
+        "start": 142.8,
+        "end": 172.9,
+        "hook": "NOT JUST A TINY HOUSE",
+        "beats": [],
+        "title": "Why BOXABL says tiny houses were only the beginning",
+        "why": "A strong opinion and the 'what's next' angle on the startup's strategy, ending on the factory reveal. BOXABL is named in the opening line."
+      },
+      "telegram_message_id": 51,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-16T17:19:41+00:00",
+      "file_id": "BAACAgUAAxkDAAMzayLIMA4bS7yXPkHV8GNJuTaJIVIAAs0oAAJF0xFVK-b9HnR9R_M9BA"
+    },
+    {
+      "id": "93952d3a",
+      "created_at": "2026-12-16T17:21:12+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "1drtfuMpru5OHpJMeTSRfvyCsxYCmOhdZ",
+        "url": "https://drive.google.com/file/d/1drtfuMpru5OHpJMeTSRfvyCsxYCmOhdZ/view",
+        "title": "Ep. 6 BOXABL Factory Update 2024 - 550 Casitas Produced"
+      },
+      "moment": {
+        "start": 0.0,
+        "end": 50.0,
+        "hook": "550 HOMES AND COUNTING",
+        "beats": [],
+        "title": "Boxabl built 550+ foldable homes in 6 states. Here's how",
+        "why": "Opens with a big number and a montage of finished casitas and the factory. The Henry Ford and 'why is no one doing this with housing?' lines trigger surprise and debate about scale."
+      },
+      "telegram_message_id": 52,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-16T17:22:25+00:00",
+      "file_id": "BAACAgUAAxkDAAM0ayLI1J6YcRHx4XSrmarPuoLDp7oAAs4oAAJF0xFVRh_KKsi2s2s9BA"
+    },
+    {
+      "id": "c49fbadf",
+      "created_at": "2026-12-16T17:22:29+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "1drtfuMpru5OHpJMeTSRfvyCsxYCmOhdZ",
+        "url": "https://drive.google.com/file/d/1drtfuMpru5OHpJMeTSRfvyCsxYCmOhdZ/view",
+        "title": "Ep. 6 BOXABL Factory Update 2024 - 550 Casitas Produced"
+      },
+      "moment": {
+        "start": 430.9,
+        "end": 471.4,
+        "hook": "HOUSING LIKE LEGOS",
+        "beats": [],
+        "title": "Rockets, robots, AI... and we still have record homelessness?",
+        "why": "Names Boxabl up front with the Lego, tiny-home-to-mansion idea. It then makes a bold contrast between modern tech and homelessness, which pulls comments and shares."
+      },
+      "telegram_message_id": 53,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-16T17:23:21+00:00",
+      "file_id": "BAACAgUAAxkDAAM1ayLJDP-lRJ1hkxsdZMUh53NU-XoAAs8oAAJF0xFVNfzyEgSrgbY9BA"
+    },
+    {
+      "id": "0662930f",
+      "created_at": "2026-12-16T17:23:24+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "1drtfuMpru5OHpJMeTSRfvyCsxYCmOhdZ",
+        "url": "https://drive.google.com/file/d/1drtfuMpru5OHpJMeTSRfvyCsxYCmOhdZ/view",
+        "title": "Ep. 6 BOXABL Factory Update 2024 - 550 Casitas Produced"
+      },
+      "moment": {
+        "start": 198.2,
+        "end": 251.1,
+        "hook": "BOX TO HOME ON A LINE",
+        "beats": [],
+        "title": "Watch a whole house get built on a factory line in minutes",
+        "why": "A walkthrough of the production line from floor to walls to folded core. It shows the box-to-home transformation and the surprise of a house coming off an assembly line."
+      },
+      "telegram_message_id": 54,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-16T17:24:40+00:00",
+      "file_id": "BAACAgUAAxkDAAM2ayLJW6_kp1WL-zDCqCKGyzHMhKkAAtAoAAJF0xFVcQAB7ZsAAS3dAj0E"
+    },
+    {
+      "id": "428961bc",
+      "created_at": "2026-12-16T17:24:44+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "1drtfuMpru5OHpJMeTSRfvyCsxYCmOhdZ",
+        "url": "https://drive.google.com/file/d/1drtfuMpru5OHpJMeTSRfvyCsxYCmOhdZ/view",
+        "title": "Ep. 6 BOXABL Factory Update 2024 - 550 Casitas Produced"
+      },
+      "moment": {
+        "start": 509.7,
+        "end": 553.0,
+        "hook": "THE MCDONALD'S OF HOUSING",
+        "beats": [],
+        "title": "Boxabl wants to franchise house factories like McDonald's",
+        "why": "A bold business analogy that sparks debate and curiosity. It's easy to follow with no context and ends on a clear payoff."
+      },
+      "telegram_message_id": 55,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-16T17:25:36+00:00",
+      "file_id": "BAACAgUAAxkDAAM3ayLJkwABvW-0a2JrPkR34qjxTe63AALRKAACRdMRVQT9ozwLAubhPQQ"
     }
   ],
   "posts": []
