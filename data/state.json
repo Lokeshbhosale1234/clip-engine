@@ -17,7 +17,9 @@
     "boxabl:drive:18BL24uFGteI0gef07zToTupnbdSJtJEg",
     "boxabl:drive:1AfI_68PoGj17ERPumCTI8ZvtjWkG-DaO",
     "boxabl:drive:19bsSQ2ADsw5sODn4igjbeP0norDNHdhj",
-    "boxabl:drive:1o7PFCdZCiFXmEfL2cIN5tOzAzIQAlqHL"
+    "boxabl:drive:1o7PFCdZCiFXmEfL2cIN5tOzAzIQAlqHL",
+    "boxabl:drive:1qp0NTbotDIIHsgBWzDeMiW7KBnQJhKsd",
+    "boxabl:drive:1Fs-njSz479KHNHKQQ4-x30ZuaHQY6kMY"
   ],
   "clips": [
     {
@@ -887,6 +889,58 @@
       "errors": [],
       "approved_at": "2026-12-17T05:52:10+00:00",
       "file_id": "BAACAgUAAxkDAANDayN4jaGQzk9KkxD72Axj_FqYzBAAAjomAAJF0xlVXUfPHAABZpBqPQQ"
+    },
+    {
+      "id": "1c0cb1e6",
+      "created_at": "2026-12-17T08:51:08+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "1qp0NTbotDIIHsgBWzDeMiW7KBnQJhKsd",
+        "url": "https://drive.google.com/file/d/1qp0NTbotDIIHsgBWzDeMiW7KBnQJhKsd/view",
+        "title": "Enes Yilmazer (8)"
+      },
+      "moment": {
+        "start": 0.8,
+        "end": 47.3,
+        "hook": "A HOME IN UNDER AN HOUR",
+        "beats": [],
+        "title": "This Entire Home Builds in Under 1 Hour for Under $50K",
+        "why": "It opens on a bold claim ('less than one hour to build'). It contrasts that with months of traditional building. It then names BOXABL, gives the Las Vegas factory angle, and reveals the sub-$50,000 pr"
+      },
+      "telegram_message_id": 69,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-17T08:52:43+00:00",
+      "file_id": "BAACAgUAAxkDAANFayOi4GMLvAkNFEWFtnmoSqR-XeIAAiUnAAJF0xlVGzl2cwHd6FE9BA"
+    },
+    {
+      "id": "036a7d4e",
+      "created_at": "2026-12-17T08:53:00+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "1Fs-njSz479KHNHKQQ4-x30ZuaHQY6kMY",
+        "url": "https://drive.google.com/file/d/1Fs-njSz479KHNHKQQ4-x30ZuaHQY6kMY/view",
+        "title": "Enes Yilmazer (9)"
+      },
+      "moment": {
+        "start": 4.9,
+        "end": 34.0,
+        "hook": "NO PERMITS. NO ESCORTS.",
+        "beats": [],
+        "title": "A full home that ships worldwide on a trailer with no permits",
+        "why": "This triggers surprise and disbelief: a full-size kitchen and bathroom fit inside an 8.5 ft wide box, and it can ship anywhere with 'no permits, no flag cars, no nothing.' It makes sense with no conte"
+      },
+      "telegram_message_id": 70,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-17T08:53:59+00:00",
+      "file_id": "BAACAgUAAxkDAANGayOjKUD0qU6wO-cb1EBYt-PDQfQAAignAAJF0xlVjzDw-0Fm9Qk9BA"
     }
   ],
   "posts": []
