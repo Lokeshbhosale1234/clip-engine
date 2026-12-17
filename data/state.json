@@ -13,7 +13,9 @@
     "boxabl:drive:1nJQc6zPmBxYHgr6-iQfG48akud7J-uRd",
     "boxabl:drive:1F1xT9gRndgq9Hlku3iZnLuh1Jv5sOl0u",
     "boxabl:drive:1pF1bb1_-k91BY-KAOB4F-H7Ubvj7I3I_",
-    "boxabl:drive:1drtfuMpru5OHpJMeTSRfvyCsxYCmOhdZ"
+    "boxabl:drive:1drtfuMpru5OHpJMeTSRfvyCsxYCmOhdZ",
+    "boxabl:drive:18BL24uFGteI0gef07zToTupnbdSJtJEg",
+    "boxabl:drive:1AfI_68PoGj17ERPumCTI8ZvtjWkG-DaO"
   ],
   "clips": [
     {
@@ -689,6 +691,136 @@
       "errors": [],
       "approved_at": "2026-12-16T17:25:36+00:00",
       "file_id": "BAACAgUAAxkDAAM3ayLJkwABvW-0a2JrPkR34qjxTe63AALRKAACRdMRVQT9ozwLAubhPQQ"
+    },
+    {
+      "id": "185f3231",
+      "created_at": "2026-12-17T00:04:43+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "18BL24uFGteI0gef07zToTupnbdSJtJEg",
+        "url": "https://drive.google.com/file/d/18BL24uFGteI0gef07zToTupnbdSJtJEg/view",
+        "title": "I Survived The World's Smallest Hotel Room"
+      },
+      "moment": {
+        "start": 43.2,
+        "end": 77.6,
+        "hook": "ELON'S TINY HOUSE?",
+        "beats": [],
+        "title": "I Checked Into The Home Elon Musk Reportedly Lives In",
+        "why": "The exterior reveal ('you just wait until you see the inside') leads into a 'Whoa' reaction and the Elon Musk claim. That mixes the surprise-and-disbelief signal with the celebrity angle, and the quee"
+      },
+      "telegram_message_id": 57,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-17T00:05:57+00:00",
+      "file_id": "BAACAgUAAxkDAAM5ayMnaH5mgeS4lhSXs1BwA7NiuSQAArkkAAJF0xlVOlaOIGBqxLI9BA"
+    },
+    {
+      "id": "464c1bac",
+      "created_at": "2026-12-17T00:06:01+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "18BL24uFGteI0gef07zToTupnbdSJtJEg",
+        "url": "https://drive.google.com/file/d/18BL24uFGteI0gef07zToTupnbdSJtJEg/view",
+        "title": "I Survived The World's Smallest Hotel Room"
+      },
+      "moment": {
+        "start": 0.0,
+        "end": 34.7,
+        "hook": "THIS IS A REAL HOUSE?",
+        "beats": [],
+        "title": "I Have 30 Days, 30 Videos, And One Tiny House",
+        "why": "It opens on a bold claim about a really small house, then adds stakes: the channel gets deleted if a day is missed. That sparks debate over whether less really is more, and it ends cleanly on 'This wa"
+      },
+      "telegram_message_id": 58,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-17T00:07:27+00:00",
+      "file_id": "BAACAgUAAxkDAAM6ayMnwW77caqOaGbEhgETVrmPfiYAArokAAJF0xlVbcxN4wAB8-VHPQQ"
+    },
+    {
+      "id": "d819b5c7",
+      "created_at": "2026-12-17T00:07:30+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "18BL24uFGteI0gef07zToTupnbdSJtJEg",
+        "url": "https://drive.google.com/file/d/18BL24uFGteI0gef07zToTupnbdSJtJEg/view",
+        "title": "I Survived The World's Smallest Hotel Room"
+      },
+      "moment": {
+        "start": 77.6,
+        "end": 100.7,
+        "hook": "IT'S BIGGER INSIDE",
+        "beats": [],
+        "title": "A Full Kitchen, Washer And Bathroom In A Tiny Home?",
+        "why": "The full-size kitchen, washer and dryer, and the 'surprisingly spacious' bathroom trigger the 'wait, this is the whole house?' reaction. Open it on a wide shot of the whole home with the BOXABL name o"
+      },
+      "telegram_message_id": 59,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-17T00:08:18+00:00",
+      "file_id": "BAACAgUAAxkDAAM7ayMn9N3Sh6dpxy2LdhBt8nKLCmwAArskAAJF0xlV2Pw60wNbDQM9BA"
+    },
+    {
+      "id": "219a0c0b",
+      "created_at": "2026-12-17T00:08:21+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "18BL24uFGteI0gef07zToTupnbdSJtJEg",
+        "url": "https://drive.google.com/file/d/18BL24uFGteI0gef07zToTupnbdSJtJEg/view",
+        "title": "I Survived The World's Smallest Hotel Room"
+      },
+      "moment": {
+        "start": 596.8,
+        "end": 618.3,
+        "hook": "WIN A BOXABL HOME",
+        "beats": [],
+        "title": "You Could Win A Boxabl Home — Here's How To Enter",
+        "why": "This is the only clip where BOXABL is said out loud. The giveaway and 'This could all be yours' line is a strong call to action, and viewers will comment their stories. It needs a whole-home shot on s"
+      },
+      "telegram_message_id": 60,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-17T00:09:12+00:00",
+      "file_id": "BAACAgUAAxkDAAM8ayMoKi3I9O2_IGjK5-FbpVlTzvgAArwkAAJF0xlVt22gMlelXkM9BA"
+    },
+    {
+      "id": "6f1ec2b6",
+      "created_at": "2026-12-17T00:09:28+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "1AfI_68PoGj17ERPumCTI8ZvtjWkG-DaO",
+        "url": "https://drive.google.com/file/d/1AfI_68PoGj17ERPumCTI8ZvtjWkG-DaO/view",
+        "title": "Airrack (3)"
+      },
+      "moment": {
+        "start": 1.3,
+        "end": 29.0,
+        "hook": "ELON'S HOUSE, INSIDE",
+        "beats": [],
+        "title": "I Went Inside the Tiny Home Elon Musk Reportedly Lives In",
+        "why": "This is the only clip that fits the rules. It opens on the exterior ('doesn't look like much from the outside'), then the 'wait until you see the inside' reveal, then the Elon Musk angle and a positiv"
+      },
+      "telegram_message_id": 61,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-17T00:10:49+00:00",
+      "file_id": "BAACAgUAAxkDAAM9ayMoi02_ycUMV5eRPoiP1VtTi7sAAr0kAAJF0xlV4nScGD3KbuE9BA"
     }
   ],
   "posts": []
