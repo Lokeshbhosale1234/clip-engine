@@ -21,7 +21,9 @@
     "boxabl:drive:1qp0NTbotDIIHsgBWzDeMiW7KBnQJhKsd",
     "boxabl:drive:1Fs-njSz479KHNHKQQ4-x30ZuaHQY6kMY",
     "boxabl:drive:12abK-dQmsYUqyzXz94iUuM_oEfD2wO-C",
-    "boxabl:drive:1JQ6vl8khXe-_CxvsMsuwWobgCoAlAOs-"
+    "boxabl:drive:1JQ6vl8khXe-_CxvsMsuwWobgCoAlAOs-",
+    "boxabl:drive:1_ufe5tK2OwBNonAIwiZwQPK2yYDVdplG",
+    "boxabl:drive:1OnH2B5N-TaGyHqPdmT0uxdCeA-38FXry"
   ],
   "clips": [
     {
@@ -1021,6 +1023,84 @@
       "errors": [],
       "approved_at": "2026-12-17T13:04:01+00:00",
       "file_id": "BAACAgUAAxkDAANKayPdwiS4jR-KDLjtaFZgN_DjBuMAAgwoAAJF0xlVbDnE33fdTPI9BA"
+    },
+    {
+      "id": "a0026221",
+      "created_at": "2026-12-17T22:03:43+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "1OnH2B5N-TaGyHqPdmT0uxdCeA-38FXry",
+        "url": "https://drive.google.com/file/d/1OnH2B5N-TaGyHqPdmT0uxdCeA-38FXry/view",
+        "title": "Elon Musk on Boxabl"
+      },
+      "moment": {
+        "start": 58.8,
+        "end": 101.8,
+        "hook": "ELON'S $45K HOUSE",
+        "beats": [],
+        "title": "Elon Musk on Boxabl: his real house cost less than a Boxabl?",
+        "why": "Opens on Boxabl and a price reveal (about $50K), then the billionaire vs. tiny home contrast. He bought a $45K house so he could walk to the rocket factory. That triggers disbelief and comments."
+      },
+      "telegram_message_id": 76,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-17T22:04:39+00:00",
+      "file_id": "BAACAgUAAxkDAANMayRcepIJOtsVxYBO6WWGhsV6g7AAAq4lAAItJCFVKwWKX1S0FGA9BA"
+    },
+    {
+      "id": "844d9cdb",
+      "created_at": "2026-12-17T22:04:43+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "1OnH2B5N-TaGyHqPdmT0uxdCeA-38FXry",
+        "url": "https://drive.google.com/file/d/1OnH2B5N-TaGyHqPdmT0uxdCeA-38FXry/view",
+        "title": "Elon Musk on Boxabl"
+      },
+      "moment": {
+        "start": 5.9,
+        "end": 27.1,
+        "hook": "ELON OWNS A BOXABL?",
+        "beats": [],
+        "title": "Is the Elon Musk Boxabl rumor true? He answers on camera",
+        "why": "A celebrity angle that opens on the word Boxabl. The question is 'is the rumor real?' and he confirms he has a Boxabl prototype. It makes sense with no context and is quick to share."
+      },
+      "telegram_message_id": 77,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-17T22:05:11+00:00",
+      "file_id": "BAACAgUAAxkDAANNayRcmRWc5AaLktxcaQ4dj6GzDSoAAq8lAAItJCFVDvHHhx_i9L09BA"
+    },
+    {
+      "id": "58a2ed2a",
+      "created_at": "2026-12-17T22:05:14+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "1OnH2B5N-TaGyHqPdmT0uxdCeA-38FXry",
+        "url": "https://drive.google.com/file/d/1OnH2B5N-TaGyHqPdmT0uxdCeA-38FXry/view",
+        "title": "Elon Musk on Boxabl"
+      },
+      "moment": {
+        "start": 127.7,
+        "end": 162.5,
+        "hook": "ELON'S BOXABL GUEST HOUSE",
+        "beats": [],
+        "title": "Elon Musk uses his Boxabl as a guest house",
+        "why": "Shows a practical use of Boxabl by a famous owner, plus the offer of a factory tour in Vegas and the idea of one for every employee. That sparks 'would you live in this?' and 'I want one' comments."
+      },
+      "telegram_message_id": 78,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-17T22:05:58+00:00",
+      "file_id": "BAACAgUAAxkDAANOayRcyKXzdeu73eOfh_rUPyukodgAArAlAAItJCFV2NyGaafYcRY9BA"
     }
   ],
   "posts": []
