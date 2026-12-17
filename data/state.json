@@ -15,7 +15,9 @@
     "boxabl:drive:1pF1bb1_-k91BY-KAOB4F-H7Ubvj7I3I_",
     "boxabl:drive:1drtfuMpru5OHpJMeTSRfvyCsxYCmOhdZ",
     "boxabl:drive:18BL24uFGteI0gef07zToTupnbdSJtJEg",
-    "boxabl:drive:1AfI_68PoGj17ERPumCTI8ZvtjWkG-DaO"
+    "boxabl:drive:1AfI_68PoGj17ERPumCTI8ZvtjWkG-DaO",
+    "boxabl:drive:19bsSQ2ADsw5sODn4igjbeP0norDNHdhj",
+    "boxabl:drive:1o7PFCdZCiFXmEfL2cIN5tOzAzIQAlqHL"
   ],
   "clips": [
     {
@@ -833,6 +835,58 @@
       "errors": [],
       "approved_at": "2026-12-17T00:10:49+00:00",
       "file_id": "BAACAgUAAxkDAAM9ayMoi02_ycUMV5eRPoiP1VtTi7sAAr0kAAJF0xlV4nScGD3KbuE9BA"
+    },
+    {
+      "id": "f32ce042",
+      "created_at": "2026-12-17T05:49:48+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "19bsSQ2ADsw5sODn4igjbeP0norDNHdhj",
+        "url": "https://drive.google.com/file/d/19bsSQ2ADsw5sODn4igjbeP0norDNHdhj/view",
+        "title": "Boxabl (4)"
+      },
+      "moment": {
+        "start": 0.0,
+        "end": 28.3,
+        "hook": "THE FUTURE OF BOXABL",
+        "beats": [],
+        "title": "Boxabl is way more than a tiny house company",
+        "why": "This is the only valid clip. The transcript is only 28.3 seconds long, so it can't hold 4 non-overlapping clips of 20-58 seconds. The clip starts on the first word and ends on a finished sentence. It "
+      },
+      "telegram_message_id": 66,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-17T05:50:41+00:00",
+      "file_id": "BAACAgUAAxkDAANCayN4NXZs5H3v0pbpfUzoe_VZCIMAAjkmAAJF0xlVYTTgmjhn-549BA"
+    },
+    {
+      "id": "ac0e2d5e",
+      "created_at": "2026-12-17T05:50:57+00:00",
+      "status": "approved",
+      "campaign": "boxabl",
+      "source": {
+        "id": "1o7PFCdZCiFXmEfL2cIN5tOzAzIQAlqHL",
+        "url": "https://drive.google.com/file/d/1o7PFCdZCiFXmEfL2cIN5tOzAzIQAlqHL/view",
+        "title": "Ellie in Space (5)"
+      },
+      "moment": {
+        "start": 0.0,
+        "end": 41.0,
+        "hook": "ELON'S BOXABL CASITA",
+        "beats": [],
+        "title": "Elon Musk got the first Boxabl home. Now 160,000 people want one",
+        "why": "Triggers the Elon/celebrity curiosity, then the 160,000-person wait list and the new two-story prototype add social proof and surprise. BOXABL is named within the first 2 seconds. Check that the foota"
+      },
+      "telegram_message_id": 67,
+      "file_message_id": null,
+      "links": {},
+      "posted_at": null,
+      "errors": [],
+      "approved_at": "2026-12-17T05:52:10+00:00",
+      "file_id": "BAACAgUAAxkDAANDayN4jaGQzk9KkxD72Axj_FqYzBAAAjomAAJF0xlVXUfPHAABZpBqPQQ"
     }
   ],
   "posts": []
