@@ -625,7 +625,7 @@
     {
       "id": "c1a09c4e",
       "created_at": "2026-12-16T17:18:17+00:00",
-      "status": "approved",
+      "status": "posted",
       "campaign": "boxabl",
       "source": {
         "id": "1pF1bb1_-k91BY-KAOB4F-H7Ubvj7I3I_",
@@ -642,9 +642,13 @@
       },
       "telegram_message_id": 51,
       "file_message_id": null,
-      "links": {},
-      "posted_at": null,
-      "errors": [],
+      "links": {
+        "instagram": "https://www.instagram.com/reel/DhMXJUTsMi-/"
+      },
+      "posted_at": "2026-12-21T07:34:22+05:30",
+      "errors": [
+        "youtube: YouTube daily upload quota is used up (it resets around 1:30 PM India time). This clip was not uploaded to YouTube."
+      ],
       "approved_at": "2026-12-16T17:19:41+00:00",
       "file_id": "BAACAgUAAxkDAAMzayLIMA4bS7yXPkHV8GNJuTaJIVIAAs0oAAJF0xFVK-b9HnR9R_M9BA"
     },
