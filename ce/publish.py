@@ -97,10 +97,19 @@ def tiktok(video: Path, clip: dict, camp: dict) -> str:
     return f"draft in TikTok inbox (publish_id {pid}) — post it from the app, then send the link here"
 
 
+def youtube_day() -> bool:
+    """YouTube's upload limit is shared with Neural Pulse, so the channels take turns:
+    even days (by date, India time) are Wealth Bytes days, odd days are Neural Pulse days."""
+    from .config import IST, now_utc
+    return now_utc().astimezone(IST).date().toordinal() % 2 == 0
+
+
 def publish(video: Path, clip: dict, camp: dict) -> dict:
     """Returns {"links": {platform: url}, "errors": [...]} — one platform failing doesn't block others."""
     out = {"links": {}, "errors": []}
     for p in CFG["publishing"]["platforms"]:
+        if p == "youtube" and not youtube_day():
+            continue  # Neural Pulse's YouTube day; the daily catch-up uploads it on the next Wealth Bytes day
         try:
             out["links"][p] = {"youtube": youtube, "instagram": instagram, "tiktok": tiktok}[p](video, clip, camp)
         except Exception as e:

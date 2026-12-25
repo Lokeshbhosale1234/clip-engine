@@ -11,6 +11,9 @@ from ce.config import CFG, OUT, campaigns
 
 def main() -> None:
     limit = int(sys.argv[1]) if len(sys.argv) > 1 else 50
+    if not publish.youtube_day():
+        print("Neural Pulse's YouTube day; skipping")
+        return
     state = store.load()
     todo = [c for c in state["clips"] if c["status"] == "posted" and c.get("file_id")
             and not str((c.get("links") or {}).get("youtube", "")).startswith("http")]
