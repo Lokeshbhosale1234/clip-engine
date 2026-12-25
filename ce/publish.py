@@ -31,9 +31,11 @@ def find_key(obj, key: str):
 
 def caption_for(clip: dict, camp: dict) -> str:
     m = clip["moment"]
-    tags = list(dict.fromkeys(camp.get("required_tags", []) + ["#trading" if "trad" in camp.get("niche", "") else "#business"]))
+    tags = list(dict.fromkeys(camp.get("required_tags", []) + camp.get("extra_hashtags", [])
+                              + ["#trading" if "trad" in camp.get("niche", "") else "#business"]))
     line = f"\n{camp['caption_line']}" if camp.get("caption_line") else ""
-    return f"{m['title']}{line}\n\nCredit: {camp.get('credit', '')}\n\n" + " ".join(tags)
+    kw = f"\n\n{' | '.join(camp['keywords'])}" if camp.get("keywords") else ""  # plain-text keywords for search
+    return f"{m['title']}{line}{kw}\n\nCredit: {camp.get('credit', '')}\n\n" + " ".join(tags)
 
 
 def _require_account(platform: str):
@@ -53,7 +55,7 @@ def youtube(video: Path, clip: dict, camp: dict) -> str:
     data = run("YOUTUBE_MULTIPART_UPLOAD_VIDEO", {
         "title": (m["title"] or m["hook"])[:90] + " #Shorts",
         "description": caption_for(clip, camp) + " #Shorts",
-        "tags": [t.lstrip("#") for t in camp.get("required_tags", [])],
+        "tags": [t.lstrip("#@") for t in camp.get("required_tags", [])] + camp.get("keywords", []),
         "categoryId": "22", "privacyStatus": CFG["publishing"]["youtube_privacy"], "videoFile": str(video),
     }, retries=0)
     vid = find_key(data, "id") or find_key(data, "videoId")

@@ -51,6 +51,9 @@ campaigns:
       - {id: "1OnH2B5N-TaGyHqPdmT0uxdCeA-38FXry", title: "Elon Musk on Boxabl"}
     sources: []
     required_tags: ["@boxabl", "#boxabl", "#casita", "#foldablehome"]
+    # Searchable words (YouTube/Instagram search reads plain text) plus extra hashtags people still follow.
+    keywords: ["BOXABL Casita", "foldable home", "tiny house", "prefab home", "affordable housing", "modular home", "Elon Musk tiny home", "house that unfolds"]
+    extra_hashtags: ["#tinyhouse", "#prefabhome", "#modularhome", "#affordablehousing", "#tinyhome", "#realestate"]
     credit: "@boxabl"
     caption_line: "The BOXABL Casita: a foldable home that ships flat and unfolds on site."
     niche: "Boxabl foldable homes, housing affordability, startup/business"
